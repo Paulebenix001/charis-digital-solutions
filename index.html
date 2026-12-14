@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charis Digital Solutions — Calls and bookings, handled while you work</title>
+  <meta name="description" content="Charis sets up booking pages and an AI voice receptionist for busy businesses.">
+  <meta name="theme-color" content="#0B1533">
+  <meta property="og:title" content="Charis Digital Solutions">
+  <meta property="og:description" content="Charis sets up booking pages and an AI voice receptionist for busy businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://charis-digital-solutions.pages.dev/assets/charis-logo.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/charis-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Charis Digital Solutions home">
+        <img
+          class="brand-logo"
+          src="assets/charis-logo.svg"
+          alt=""
+          width="36"
+          height="36"
+          aria-hidden="true"
+        >
+        <span class="brand-name">Charis Digital Solutions</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#problem">The gap</a>
+        <a href="#booking">Booking</a>
+        <a href="#grace">Grace</a>
+        <a href="#demos">Demos</a>
+        <a href="#start">Start</a>
+      </nav>
+
+      <a
+        class="btn btn-primary btn-header"
+        href="https://wa.me/447586275299"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          class="btn-icon"
+          src="assets/whatsapp-icon.svg"
+          alt=""
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+        <span>Message us on WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Act 1: Top / Hero -->
+    <section id="top" class="band band-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>
+            Your calls and bookings, handled
+            <span class="coral-underline">while you work.</span>
+          </h1>
+          <p class="lead">
+            Charis sets up booking pages and an AI voice receptionist for busy businesses.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/447586275299"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                class="btn-icon"
+                src="assets/whatsapp-icon.svg"
+                alt=""
+                width="20"
+                height="20"
+                aria-hidden="true"
+              >
+              <span>Message us on WhatsApp</span>
+            </a>
+            <a class="link-quiet" href="#problem">See how it works</a>
+          </div>
+        </div>
+
+        <!-- One large visual at the top: a phone showing a booking -->
+        <div class="hero-visual">
+          <div class="phone-device" role="region" aria-label="Phone showing a Glam by Tolu booking screen">
+            <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-statusbar" aria-hidden="true">
+                <span class="tabular">9:41</span>
+                <span>5G</span>
+              </div>
+
+              <div class="phone-biz">
+                <span class="phone-biz-badge" aria-hidden="true">GT</span>
+                <span class="phone-biz-name">Glam by Tolu</span>
+              </div>
+
+              <div class="phone-cal">
+                <div class="phone-cal-head">
+                  <span class="phone-cal-month">December 2026</span>
+                  <span class="phone-cal-tz">WAT</span>
+                </div>
+                <div class="phone-cal-days" aria-hidden="true">
+                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                </div>
+                <div class="phone-cal-grid" role="group" aria-label="December 2026 dates">
+                  <span class="cal-num is-muted">21</span>
+                  <span class="cal-num">22</span>
+                  <span class="cal-num">23</span>
+                  <button type="button" class="cal-btn is-selected" data-hero-day="Thursday 24 December" aria-pressed="true">24</button>
+                  <button type="button" class="cal-btn" data-hero-day="Friday 25 December" aria-pressed="false">25</button>
+                  <button type="button" class="cal-btn" data-hero-day="Saturday 26 December" aria-pressed="false">26</button>
+                  <span class="cal-num">27</span>
+                </div>
+              </div>
+
+              <div class="phone-slots-head">
+                <span id="hero-date-label">Thursday 24 December</span>
+              </div>
+
+              <div class="phone-slots-grid" role="group" aria-label="Available booking times">
+                <button type="button" class="phone-slot is-selected" data-hero-slot="1:00 PM" aria-pressed="true">1:00 PM</button>
+                <button type="button" class="phone-slot" data-hero-slot="1:15 PM" aria-pressed="false">1:15 PM</button>
+                <button type="button" class="phone-slot" data-hero-slot="1:30 PM" aria-pressed="false">1:30 PM</button>
+                <button type="button" class="phone-slot" data-hero-slot="1:45 PM" aria-pressed="false">1:45 PM</button>
+                <button type="button" class="phone-slot" data-hero-slot="2:00 PM" aria-pressed="false">2:00 PM</button>
+                <button type="button" class="phone-slot" data-hero-slot="2:15 PM" aria-pressed="false">2:15 PM</button>
+              </div>
+
+              <div class="phone-checkout">
+                <div class="phone-price-row">
+                  <span>Total to pay</span>
+                  <span class="phone-price tabular">&#8358;150,000</span>
+                </div>
+                <p class="phone-service-meta" id="hero-booking-meta">Bridal Glam, wedding day (3h) — 1:00 PM</p>
+                <a
+                  class="phone-confirm-btn"
+                  href="https://wa.me/447586275299"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Confirm Booking
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 2: The Friction (Before Charis) -->
+    <section id="problem" class="band band-light">
+      <div class="container">
+        <div class="section-intro">
+          <h2>What happens while your hands are full.</h2>
+          <p class="body-copy">
+            When you are with a client, every unanswered message and missed call quietly walks away.
+          </p>
+        </div>
+
+        <div class="friction-grid">
+          <div class="friction-moment friction-dm">
+            <p class="moment-quote">“Hi, do you have a slot open this Friday?”</p>
+            <p class="moment-note">Seen hours later after your last appointment. By then, they booked somewhere else.</p>
+          </div>
+
+          <div class="friction-moment friction-call">
+            <p class="moment-quote">Missed call while you are working</p>
+            <p class="moment-note">No answer on the first ring. Most callers will not leave a voicemail or call back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 3: Booking page (Interactive) -->
+    <section id="booking" class="band band-surface">
+      <div class="container split-grid">
+        <div class="split-copy">
+          <h2>Clients choose their own time.</h2>
+          <p class="body-copy">
+            They pick a service and a slot, so you spend less time replying to DMs.
+          </p>
+          <p class="hint-copy">Try tapping a day and time on the preview.</p>
+        </div>
+
+        <div class="split-visual">
+          <div class="schedule-board" role="region" aria-label="Interactive booking slot preview">
+            <div class="day-tabs" role="tablist" aria-label="Choose a day">
+              <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="Thu">Thu</button>
+              <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="Fri">Fri</button>
+              <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="Sat">Sat</button>
+            </div>
+
+            <div class="slot-picker" role="group" aria-label="Choose a time slot">
+              <button type="button" class="slot-choice" data-time="1:00 PM" aria-pressed="false">1:00 PM</button>
+              <button type="button" class="slot-choice is-active" data-time="1:15 PM" aria-pressed="true">1:15 PM</button>
+              <button type="button" class="slot-choice" data-time="2:00 PM" aria-pressed="false">2:00 PM</button>
+              <button type="button" class="slot-choice" data-time="3:30 PM" aria-pressed="false">3:30 PM</button>
+            </div>
+
+            <div class="slot-confirmation" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="slot-status-text">Thu at 1:15 PM — booked without a single DM.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 4: Grace (Interactive) -->
+    <section id="grace" class="band band-navy">
+      <div class="container split-grid split-reverse">
+        <div class="split-copy">
+          <h2>Meet Grace, your AI receptionist.</h2>
+          <p class="body-copy">
+            She answers calls, handles common questions and takes bookings.
+          </p>
+          <p class="hint-copy hint-on-navy">Tap a caller question to see how Grace responds.</p>
+        </div>
+
+        <div class="split-visual">
+          <div class="call-card" role="region" aria-label="Interactive Grace call preview">
+            <div class="call-head">
+              <span class="call-indicator" aria-hidden="true"></span>
+              <span class="call-title">Grace — Answering live</span>
+            </div>
+
+            <div class="prompt-list" role="group" aria-label="Sample caller questions">
+              <button type="button" class="prompt-btn is-active" data-prompt="book" aria-pressed="true">
+                “Can I book a check-up for tomorrow?”
+              </button>
+              <button type="button" class="prompt-btn" data-prompt="hours" aria-pressed="false">
+                “Are you open on Saturday?”
+              </button>
+              <button type="button" class="prompt-btn" data-prompt="price" aria-pressed="false">
+                “How long does a consultation take?”
+              </button>
+            </div>
+
+            <div class="call-reply" aria-live="polite">
+              <p class="call-line" id="grace-reply-text">
+                “I have 11:00 AM and 2:30 PM open tomorrow. Which suits you best, and what name should I put on the booking?”
+              </p>
+              <p class="call-outcome" id="grace-outcome-text">
+                Outcome: Slot reserved and confirmation sent.
+              </p>
+            </div>
+
+            <div class="call-bars" aria-hidden="true">
+              <span style="height: 14px"></span>
+              <span style="height: 26px"></span>
+              <span style="height: 36px"></span>
+              <span style="height: 22px"></span>
+              <span style="height: 32px"></span>
+              <span style="height: 18px"></span>
+              <span style="height: 28px"></span>
+              <span style="height: 12px"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 5: See it work -->
+    <section id="demos" class="band band-light">
+      <div class="container">
+        <div class="section-intro">
+          <h2>See it work</h2>
+          <p class="body-copy">
+            Two demo projects: Glam by Tolu (makeup bookings) and BrightSmile Dental (voice receptionist).
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card demo-card-primary">
+            <div class="demo-head">
+              <h3>Glam by Tolu</h3>
+              <span class="demo-tag">demo</span>
+            </div>
+            <p class="demo-desc">Makeup bookings</p>
+            <div class="demo-preview" aria-hidden="true">
+              <div class="preview-line">
+                <span>Bridal Glam, wedding day</span>
+                <span class="tabular">3h</span>
+              </div>
+              <div class="preview-line">
+                <span>Self-service calendar &amp; slots</span>
+                <span class="tabular">Online</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-card demo-card-secondary">
+            <div class="demo-head">
+              <h3>BrightSmile Dental</h3>
+              <span class="demo-tag demo-tag-navy">demo</span>
+            </div>
+            <p class="demo-desc">Voice receptionist</p>
+            <div class="demo-preview demo-preview-navy" aria-hidden="true">
+              <div class="preview-line preview-line-navy">
+                <span>Check-up &amp; Hygiene</span>
+                <span class="tabular">Booked by call</span>
+              </div>
+              <div class="preview-line preview-line-navy">
+                <span>Common questions</span>
+                <span class="tabular">Answered live</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 6: Getting started -->
+    <section id="start" class="band band-surface">
+      <div class="container start-wrap">
+        <div class="start-head">
+          <h2>Getting started</h2>
+          <p class="start-lead">
+            Tell us your services. We set everything up. You test it before clients see it.
+          </p>
+        </div>
+
+        <ol class="journey-track" aria-label="How setup works">
+          <li class="track-step">
+            <span class="track-dot" aria-hidden="true"></span>
+            <span class="track-text">Tell us your services.</span>
+          </li>
+          <li class="track-step">
+            <span class="track-dot" aria-hidden="true"></span>
+            <span class="track-text">We set everything up.</span>
+          </li>
+          <li class="track-step track-step-final">
+            <span class="track-dot track-dot-highlight" aria-hidden="true"></span>
+            <span class="track-text">You test it before clients see it.</span>
+          </li>
+        </ol>
+
+        <div class="start-action">
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/447586275299"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="btn-icon"
+              src="assets/whatsapp-icon.svg"
+              alt=""
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+            <span>Message us on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          class="footer-logo"
+          src="assets/charis-logo.svg"
+          alt=""
+          width="32"
+          height="32"
+          aria-hidden="true"
+        >
+        <p class="footer-line">A little more grace on every call.</p>
+      </div>
+
+      <div class="footer-contact">
+        <a
+          class="footer-whatsapp"
+          href="https://wa.me/447586275299"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            class="btn-icon"
+            src="assets/whatsapp-icon.svg"
+            alt=""
+            width="18"
+            height="18"
+            aria-hidden="true"
+          >
+          <span>WhatsApp +44 7586 275299</span>
+        </a>
+        <a
+          class="footer-qr-wrap"
+          href="https://wa.me/447586275299"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Scan QR code to message Charis Digital Solutions on WhatsApp"
+        >
+          <img
+            class="footer-qr"
+            src="assets/whatsapp-qr.svg"
+            alt="WhatsApp QR code for +44 7586 275299"
+            width="64"
+            height="64"
+            loading="lazy"
+          >
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

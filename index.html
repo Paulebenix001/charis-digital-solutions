@@ -39,30 +39,71 @@
         <a href="#booking">Booking</a>
         <a href="#grace">Grace</a>
         <a href="#demos">Demos</a>
-        <a href="#start">Start</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <a
-        class="btn btn-primary btn-header"
-        href="https://wa.me/447586275299"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          class="btn-icon"
-          src="assets/whatsapp-icon.svg"
-          alt=""
-          width="18"
-          height="18"
-          aria-hidden="true"
+      <div class="header-actions">
+        <a
+          class="btn btn-primary btn-header"
+          href="https://wa.me/447586275299"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-        <span>Message us on WhatsApp</span>
-      </a>
+          <img
+            class="btn-icon"
+            src="assets/whatsapp-icon.svg"
+            alt=""
+            width="18"
+            height="18"
+            aria-hidden="true"
+          >
+          <span>Message us on WhatsApp</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open menu"
+        >
+          Menu
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#problem">The gap</a>
+        <a href="#booking">Booking</a>
+        <a href="#grace">Grace</a>
+        <a href="#demos">Demos</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/447586275299"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            class="btn-icon"
+            src="assets/whatsapp-icon.svg"
+            alt=""
+            width="18"
+            height="18"
+            aria-hidden="true"
+          >
+          <span>Message us on WhatsApp</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
-    <!-- Act 1: Top / Hero -->
+    <!-- 1. Hero -->
     <section id="top" class="band band-hero">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -90,7 +131,7 @@
               >
               <span>Message us on WhatsApp</span>
             </a>
-            <a class="link-quiet" href="#problem">See how it works</a>
+            <a class="link-quiet" href="#demos">See live demos</a>
           </div>
         </div>
 
@@ -149,7 +190,7 @@
                 <p class="phone-service-meta" id="hero-booking-meta">Bridal Glam, wedding day (3h) — 1:00 PM</p>
                 <a
                   class="phone-confirm-btn"
-                  href="https://wa.me/447586275299"
+                  href="https://glambytolu.setmore.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -162,32 +203,50 @@
       </div>
     </section>
 
-    <!-- Act 2: The Friction (Before Charis) -->
-    <section id="problem" class="band band-light">
+    <!-- 2. Pain Points (Where bookings slip away) -->
+    <section id="problem" class="band band-surface">
       <div class="container">
         <div class="section-intro">
-          <h2>What happens while your hands are full.</h2>
+          <h2>Where bookings slip away while you work.</h2>
           <p class="body-copy">
-            When you are with a client, every unanswered message and missed call quietly walks away.
+            When your hands are full with a client, the quiet admin gaps are what cost you the next booking.
           </p>
         </div>
 
-        <div class="friction-grid">
-          <div class="friction-moment friction-dm">
-            <p class="moment-quote">“Hi, do you have a slot open this Friday?”</p>
-            <p class="moment-note">Seen hours later after your last appointment. By then, they booked somewhere else.</p>
+        <div class="leak-grid">
+          <div class="leak-card leak-wide">
+            <h3>Late replies in DMs</h3>
+            <p class="leak-copy">
+              Someone messages asking if Friday is free. You only see it hours later after your last client — by then, they booked somewhere else.
+            </p>
           </div>
 
-          <div class="friction-moment friction-call">
-            <p class="moment-quote">Missed call while you are working</p>
-            <p class="moment-note">No answer on the first ring. Most callers will not leave a voicemail or call back.</p>
+          <div class="leak-card leak-dark">
+            <h3>Missed calls mid-appointment</h3>
+            <p class="leak-copy">
+              The phone rings while you are working. Nobody answers, and most callers hang up instead of trying again.
+            </p>
+          </div>
+
+          <div class="leak-card">
+            <h3>Double bookings across chats and paper</h3>
+            <p class="leak-copy">
+              Matching WhatsApp messages, Instagram DMs, and a paper diary by hand turns into awkward apologies when two clients land on the same slot.
+            </p>
+          </div>
+
+          <div class="leak-card">
+            <h3>Repeating prices and hours all day</h3>
+            <p class="leak-copy">
+              Typing out the same service list, durations, and consultation fees over and over between appointments steals hours from your week.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Act 3: Booking page (Interactive) -->
-    <section id="booking" class="band band-surface">
+    <!-- 3. Booking page (Interactive) -->
+    <section id="booking" class="band band-light">
       <div class="container split-grid">
         <div class="split-copy">
           <h2>Clients choose their own time.</h2>
@@ -221,7 +280,7 @@
       </div>
     </section>
 
-    <!-- Act 4: Grace (Interactive) -->
+    <!-- 4. Grace AI Receptionist (Interactive) -->
     <section id="grace" class="band band-navy">
       <div class="container split-grid split-reverse">
         <div class="split-copy">
@@ -229,34 +288,34 @@
           <p class="body-copy">
             She answers calls, handles common questions and takes bookings.
           </p>
-          <p class="hint-copy hint-on-navy">Tap a caller question to see how Grace responds.</p>
+          <p class="hint-copy hint-on-navy">Tap a caller question to see how she handles a real enquiry.</p>
         </div>
 
         <div class="split-visual">
-          <div class="call-card" role="region" aria-label="Interactive Grace call preview">
+          <div class="call-card" role="region" aria-label="Interactive AI receptionist call preview">
             <div class="call-head">
               <span class="call-indicator" aria-hidden="true"></span>
               <span class="call-title">Grace — Answering live</span>
             </div>
 
             <div class="prompt-list" role="group" aria-label="Sample caller questions">
-              <button type="button" class="prompt-btn is-active" data-prompt="book" aria-pressed="true">
-                “Can I book a check-up for tomorrow?”
+              <button type="button" class="prompt-btn is-active" data-prompt="braces" aria-pressed="true">
+                “How much are metal braces?”
+              </button>
+              <button type="button" class="prompt-btn" data-prompt="book" aria-pressed="false">
+                “Can I book a consultation for Tuesday at 11:00 AM?”
               </button>
               <button type="button" class="prompt-btn" data-prompt="hours" aria-pressed="false">
                 “Are you open on Saturday?”
-              </button>
-              <button type="button" class="prompt-btn" data-prompt="price" aria-pressed="false">
-                “How long does a consultation take?”
               </button>
             </div>
 
             <div class="call-reply" aria-live="polite">
               <p class="call-line" id="grace-reply-text">
-                “I have 11:00 AM and 2:30 PM open tomorrow. Which suits you best, and what name should I put on the booking?”
+                “Metal braces start from 650,000 naira and usually take 12 to 24 months. A consultation of 15,000 naira comes first. Would you like me to book that for you?”
               </p>
               <p class="call-outcome" id="grace-outcome-text">
-                Outcome: Slot reserved and confirmation sent.
+                Outcome: Question answered clearly and caller guided straight to booking.
               </p>
             </div>
 
@@ -275,7 +334,38 @@
       </div>
     </section>
 
-    <!-- Act 5: See it work -->
+    <!-- 5. What Changes (Before vs With Charis) -->
+    <section id="outcomes" class="band band-navy-raised">
+      <div class="container">
+        <div class="section-intro">
+          <h2>What changes once your setup is live.</h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col compare-before">
+            <h3>Before Charis</h3>
+            <ul class="compare-list">
+              <li>Clients wait hours for a reply in Instagram or WhatsApp DMs.</li>
+              <li>Phone calls go unanswered whenever you are with a customer.</li>
+              <li>You repeat the same prices and available times all day.</li>
+              <li>Appointments live across chats, sticky notes, and memory.</li>
+            </ul>
+          </div>
+
+          <div class="compare-col compare-after">
+            <h3>With Charis</h3>
+            <ul class="compare-list">
+              <li>One link lets clients see services, prices, and open times immediately.</li>
+              <li>Grace picks up calls, answers common questions, and captures bookings.</li>
+              <li>Every slot is recorded cleanly with no double bookings.</li>
+              <li>You stay focused on your work and check your calendar when ready.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. See it work (Live Demos + Proof Modal) -->
     <section id="demos" class="band band-light">
       <div class="container">
         <div class="section-intro">
@@ -292,15 +382,25 @@
               <span class="demo-tag">demo</span>
             </div>
             <p class="demo-desc">Makeup bookings</p>
-            <div class="demo-preview" aria-hidden="true">
+            <div class="demo-preview">
               <div class="preview-line">
                 <span>Bridal Glam, wedding day</span>
                 <span class="tabular">3h</span>
               </div>
               <div class="preview-line">
                 <span>Self-service calendar &amp; slots</span>
-                <span class="tabular">Online</span>
+                <span class="tabular">Live link</span>
               </div>
+            </div>
+            <div class="demo-actions">
+              <a
+                class="btn btn-primary"
+                href="https://glambytolu.setmore.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open live booking demo
+              </a>
             </div>
           </article>
 
@@ -310,23 +410,108 @@
               <span class="demo-tag demo-tag-navy">demo</span>
             </div>
             <p class="demo-desc">Voice receptionist</p>
-            <div class="demo-preview demo-preview-navy" aria-hidden="true">
+            <div class="demo-preview demo-preview-navy">
               <div class="preview-line preview-line-navy">
-                <span>Check-up &amp; Hygiene</span>
-                <span class="tabular">Booked by call</span>
-              </div>
-              <div class="preview-line preview-line-navy">
-                <span>Common questions</span>
+                <span>Braces pricing &amp; consultation</span>
                 <span class="tabular">Answered live</span>
               </div>
+              <div class="preview-line preview-line-navy">
+                <span>Full name, phone &amp; time slot</span>
+                <span class="tabular">Captured on call</span>
+              </div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-on-navy" id="open-call-modal">
+                Read real demo call transcript
+              </button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Act 6: Getting started -->
-    <section id="start" class="band band-surface">
+    <!-- 7. Pricing -->
+    <section id="pricing" class="band band-surface">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Straightforward setup pricing.</h2>
+          <p class="body-copy">
+            One-off setup packages. Tell us your services, we set everything up, and you test it before clients see it.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-head">
+              <h3>Booking Page</h3>
+              <p class="price-amount tabular">&pound;149</p>
+            </div>
+            <p class="price-summary">For businesses that want clients picking services and slots themselves.</p>
+            <ul class="price-list">
+              <li>Branded online booking page</li>
+              <li>All services, durations, and prices configured</li>
+              <li>Calendar sync and booking confirmations</li>
+              <li>Tested with you before launch</li>
+            </ul>
+            <a
+              class="btn btn-secondary price-btn"
+              href="https://wa.me/447586275299?text=Hi%20Charis%2C%20I%27m%20interested%20in%20the%20%C2%A3149%20Booking%20Page%20setup."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask about Booking Page
+            </a>
+          </article>
+
+          <article class="price-card">
+            <div class="price-head">
+              <h3>Grace AI Receptionist</h3>
+              <p class="price-amount tabular">&pound;249</p>
+            </div>
+            <p class="price-summary">For busy teams missing phone calls while serving clients.</p>
+            <ul class="price-list">
+              <li>Voice receptionist trained on your business</li>
+              <li>Answers pricing, hours, and common questions</li>
+              <li>Collects caller details and booking requests</li>
+              <li>Tested with you before clients hear it</li>
+            </ul>
+            <a
+              class="btn btn-secondary price-btn"
+              href="https://wa.me/447586275299?text=Hi%20Charis%2C%20I%27m%20interested%20in%20the%20%C2%A3249%20Grace%20AI%20Receptionist%20setup."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask about Grace
+            </a>
+          </article>
+
+          <article class="price-card price-card-featured">
+            <div class="price-head">
+              <h3>Complete Calls &amp; Bookings</h3>
+              <p class="price-amount tabular">&pound;349</p>
+            </div>
+            <p class="price-summary">Both your online booking page and Grace AI receptionist set up together.</p>
+            <ul class="price-list">
+              <li>Branded online booking page for DMs and bio links</li>
+              <li>Grace AI voice receptionist for incoming phone calls</li>
+              <li>Connected schedule so nothing clashes</li>
+              <li>Full walkthrough and live test before launch</li>
+            </ul>
+            <a
+              class="btn btn-primary price-btn"
+              href="https://wa.me/447586275299?text=Hi%20Charis%2C%20I%27m%20interested%20in%20the%20%C2%A3349%20Complete%20Calls%20%26%20Bookings%20setup."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Message us on WhatsApp
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Getting started -->
+    <section id="start" class="band band-light">
       <div class="container start-wrap">
         <div class="start-head">
           <h2>Getting started</h2>
@@ -344,34 +529,119 @@
             <span class="track-dot" aria-hidden="true"></span>
             <span class="track-text">We set everything up.</span>
           </li>
-          <li class="track-step track-step-final">
+          <li class="track-step">
             <span class="track-dot track-dot-highlight" aria-hidden="true"></span>
             <span class="track-text">You test it before clients see it.</span>
           </li>
         </ol>
+      </div>
+    </section>
 
-        <div class="start-action">
-          <a
-            class="btn btn-primary"
-            href="https://wa.me/447586275299"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              class="btn-icon"
-              src="assets/whatsapp-icon.svg"
-              alt=""
-              width="20"
-              height="20"
-              aria-hidden="true"
+    <!-- 9. FAQ Accordion -->
+    <section id="faq" class="band band-surface">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <h2>Before you reach out.</h2>
+          <p class="body-copy">
+            Straight answers to the questions business owners ask before we get started.
+          </p>
+          <p class="faq-alt">
+            Have a different question?
+            <a
+              class="link-quiet"
+              href="https://wa.me/447586275299"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-            <span>Message us on WhatsApp</span>
-          </a>
+              Message us on WhatsApp
+            </a>
+          </p>
         </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>Do I need to be technical to use this?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <p>No. You send us your services, prices, and working hours over WhatsApp. We configure everything and hand you a link and number ready to use.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>Can I test everything before clients see it?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Yes. You test both the booking page and Grace yourself first so we can adjust wording, timings, or rules until you are happy with it.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>Will I still have control over my calendar?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Always. You decide your opening hours, buffer times, and days off. You can block out personal time whenever you need to.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span>What if a caller asks Grace something outside the script?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Grace takes their name, number, and question clearly so your team can follow up — she never guesses or makes up prices or policies.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+              <span>Can my services or prices be updated later?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>Yes. Whenever your services, prices, or hours change, they can be updated cleanly without rebuilding from scratch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Final Conversion Band -->
+    <section class="band band-navy-raised">
+      <div class="container closing-box">
+        <div>
+          <h2>Ready to handle calls and bookings without stopping work?</h2>
+          <p class="body-copy">
+            Send us a quick message on WhatsApp with your business type and services.
+          </p>
+        </div>
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/447586275299"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            class="btn-icon"
+            src="assets/whatsapp-icon.svg"
+            alt=""
+            width="20"
+            height="20"
+            aria-hidden="true"
+          >
+          <span>Message us on WhatsApp</span>
+        </a>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -422,6 +692,68 @@
       </div>
     </div>
   </footer>
+
+  <!-- BrightSmile Dental Real Call Transcript Modal -->
+  <div class="modal-backdrop" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="call-modal-title">BrightSmile Dental — Demo Call</h3>
+          <p class="modal-sub">Real recorded demo call (demo)</p>
+        </div>
+        <button type="button" class="modal-close" id="close-call-modal" aria-label="Close demo transcript">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="audio-box" id="demo-audio-box">
+          <audio id="demo-audio" controls preload="metadata" src="assets/brightsmile-demo.mp3"></audio>
+        </div>
+        <div class="transcript-turn">
+          <p class="turn-speaker">Receptionist</p>
+          <p>“Hello, thank you for calling BrightSmile Dental Clinic. How can I help you today?”</p>
+        </div>
+        <div class="transcript-turn">
+          <p class="turn-speaker turn-caller">Caller</p>
+          <p>“How much are metal braces?”</p>
+        </div>
+        <div class="transcript-turn">
+          <p class="turn-speaker">Receptionist</p>
+          <p>“Metal braces start from 650,000 naira. Treatment usually takes 12 to 24 months, and a braces consultation of 15,000 naira is needed first. Would you like me to book that consultation for you?”</p>
+        </div>
+        <div class="transcript-turn">
+          <p class="turn-speaker turn-caller">Caller</p>
+          <p>“Yes, I would like. Braces consultation next Tuesday around 11:00 AM.”</p>
+        </div>
+        <div class="transcript-turn">
+          <p class="turn-speaker">Receptionist</p>
+          <p>“Next Tuesday is the 8th of December, and 11:00 AM is within our opening hours. Your appointment request has been received — our team will confirm it. Have a lovely day.”</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/447586275299?text=Hi%20Charis%2C%20I%20saw%20the%20BrightSmile%20Dental%20voice%20demo%20and%20want%20to%20test%20Grace%20for%20my%20business."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message us on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating quick actions -->
+  <div class="floating-controls" id="floating-controls">
+    <button type="button" class="float-top" id="scroll-top-btn" aria-label="Scroll to top" hidden>Top</button>
+    <a
+      class="float-wa"
+      href="https://wa.me/447586275299"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="assets/whatsapp-icon.svg" alt="" width="18" height="18" aria-hidden="true">
+      <span>WhatsApp</span>
+    </a>
+  </div>
 
   <script src="script.js"></script>
 </body>

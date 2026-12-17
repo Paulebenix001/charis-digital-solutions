@@ -27,7 +27,7 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  /* Shape (3 radius sizes + pill) */
+  /* Shape */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -87,7 +87,11 @@ a {
 }
 
 .band-navy :focus-visible,
-.site-footer :focus-visible {
+.band-navy-raised :focus-visible,
+.site-footer :focus-visible,
+.price-card-featured :focus-visible,
+.demo-card-secondary :focus-visible,
+.leak-dark :focus-visible {
   outline-color: var(--text-on-navy);
 }
 
@@ -115,13 +119,13 @@ a {
   padding-inline: var(--space-4);
 }
 
-/* Header */
+/* Header & Navigation */
 .site-header {
   background-color: var(--bg);
   padding-block: var(--space-4);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
 }
 
 .header-inner {
@@ -172,6 +176,48 @@ a {
   font-weight: 600;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background-color: var(--surface-card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-nav {
+  background-color: var(--surface);
+  padding-block: var(--space-4);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mobile-nav a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -217,6 +263,15 @@ a {
 
 .btn-secondary:hover {
   background-color: var(--line);
+}
+
+.btn-on-navy {
+  background-color: var(--surface-card);
+  color: var(--navy);
+}
+
+.btn-on-navy:hover {
+  background-color: var(--surface);
 }
 
 .btn-header {
@@ -268,6 +323,11 @@ a {
   color: var(--text-on-navy);
 }
 
+.band-navy-raised {
+  background-color: var(--navy-raised);
+  color: var(--text-on-navy);
+}
+
 /* Typography */
 h1,
 h2,
@@ -290,8 +350,8 @@ h2 {
 }
 
 h3 {
-  font-size: 1.375rem;
-  line-height: 1.2;
+  font-size: 1.25rem;
+  line-height: 1.22;
   letter-spacing: -0.015em;
 }
 
@@ -316,7 +376,8 @@ p {
   max-width: var(--measure);
 }
 
-.band-navy .body-copy {
+.band-navy .body-copy,
+.band-navy-raised .body-copy {
   color: var(--text-muted-on-navy);
 }
 
@@ -331,7 +392,6 @@ p {
   color: var(--text-muted-on-navy);
 }
 
-/* Creative in-text highlight (Rule 3 + brief coral highlight) */
 .coral-underline {
   display: inline-block;
   position: relative;
@@ -350,7 +410,7 @@ p {
   z-index: -1;
 }
 
-/* Hero layout */
+/* 1. Hero & Phone Visual */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -370,7 +430,6 @@ p {
   width: 100%;
 }
 
-/* Large top phone visual (interactive Glam by Tolu booking screen) */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -382,7 +441,7 @@ p {
   background-color: #070E24;
   border-radius: 36px;
   padding: 12px;
-  border: 2px solid #243666;
+  border: 2px solid var(--line-on-navy);
 }
 
 .phone-island {
@@ -408,7 +467,6 @@ p {
   justify-content: space-between;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-on-navy);
 }
 
 .phone-biz {
@@ -428,7 +486,6 @@ p {
   justify-content: center;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-on-navy);
 }
 
 .phone-biz-name {
@@ -513,7 +570,6 @@ p {
 .phone-slots-head {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--text-on-navy);
 }
 
 .phone-slots-grid {
@@ -533,9 +589,7 @@ p {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    background-color var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
 
 .phone-slot:hover {
@@ -592,15 +646,20 @@ p {
   background-color: var(--accent-hover);
 }
 
-/* Act 2: Friction moments (asymmetric pair) */
-.friction-grid {
+/* 2. Pain Points (Asymmetric 2x2) */
+.section-intro {
+  max-width: var(--measure);
+}
+
+.leak-grid {
   margin-top: var(--space-8);
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-6);
 }
 
-.friction-moment {
+.leak-card {
+  background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   display: flex;
@@ -608,34 +667,21 @@ p {
   gap: var(--space-3);
 }
 
-.friction-dm {
-  background-color: var(--surface);
-  color: var(--text);
-}
-
-.friction-call {
+.leak-dark {
   background-color: var(--navy);
   color: var(--text-on-navy);
 }
 
-.moment-quote {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-.moment-note {
+.leak-copy {
   font-size: 0.9375rem;
   color: var(--text-muted);
-  max-width: 48ch;
 }
 
-.friction-call .moment-note {
+.leak-dark .leak-copy {
   color: var(--text-muted-on-navy);
 }
 
-/* Split bands (Booking + Grace) */
+/* 3 & 4. Split Bands (Booking + Grace) */
 .split-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -643,9 +689,8 @@ p {
   align-items: center;
 }
 
-/* Interactive Booking Board */
 .schedule-board {
-  background-color: var(--surface-card);
+  background-color: var(--surface);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   display: flex;
@@ -663,16 +708,13 @@ p {
   min-height: 44px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--line);
-  background-color: var(--bg);
+  background-color: var(--surface-card);
   color: var(--text);
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .day-tab:hover {
@@ -702,10 +744,7 @@ p {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .slot-choice:hover {
@@ -738,7 +777,7 @@ p {
   flex-shrink: 0;
 }
 
-/* Interactive Grace Call Card */
+/* Grace Call Card */
 .call-card {
   background-color: var(--navy-raised);
   border-radius: var(--radius-lg);
@@ -754,7 +793,6 @@ p {
   gap: var(--space-3);
   font-weight: 600;
   font-size: 0.9375rem;
-  color: var(--text-on-navy);
 }
 
 .call-indicator {
@@ -784,10 +822,7 @@ p {
   font-size: 0.875rem;
   font-weight: 400;
   cursor: pointer;
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    background-color var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .prompt-btn:hover {
@@ -797,7 +832,6 @@ p {
 
 .prompt-btn.is-active {
   border-color: var(--text-on-navy);
-  background-color: var(--navy);
   color: var(--text-on-navy);
   font-weight: 600;
 }
@@ -814,7 +848,6 @@ p {
 .call-line {
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: var(--text-on-navy);
 }
 
 .call-outcome {
@@ -840,11 +873,46 @@ p {
   background-color: var(--highlight);
 }
 
-/* See it work — asymmetric 2-project layout */
-.section-intro {
-  max-width: var(--measure);
+/* 5. Outcomes Comparison */
+.compare-grid {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
 }
 
+.compare-col {
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.compare-before {
+  background-color: var(--navy);
+}
+
+.compare-after {
+  background-color: var(--surface-card);
+  color: var(--text);
+}
+
+.compare-list {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+.compare-before .compare-list {
+  color: var(--text-muted-on-navy);
+}
+
+.compare-after .compare-list {
+  color: var(--text-muted);
+}
+
+/* 6. See it work */
 .demo-grid {
   margin-top: var(--space-8);
   display: grid;
@@ -902,7 +970,6 @@ p {
 }
 
 .demo-preview {
-  margin-top: var(--space-2);
   background-color: var(--surface-card);
   border-radius: var(--radius-md);
   padding: var(--space-4);
@@ -935,12 +1002,88 @@ p {
   color: var(--text-on-navy);
 }
 
+.demo-actions {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.demo-actions .btn {
+  width: 100%;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
-/* Getting started — connected journey track */
+/* 7. Pricing */
+.pricing-grid {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.price-card {
+  background-color: var(--surface-card);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.price-card-featured {
+  background-color: var(--navy);
+  color: var(--text-on-navy);
+}
+
+.price-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.price-amount {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.price-card-featured .price-amount {
+  color: var(--highlight);
+}
+
+.price-summary {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.price-card-featured .price-summary {
+  color: var(--text-muted-on-navy);
+}
+
+.price-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.price-card-featured .price-list {
+  color: var(--text-on-navy);
+}
+
+.price-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* 8. Getting started */
 .start-wrap {
   display: flex;
   flex-direction: column;
@@ -986,17 +1129,105 @@ p {
 .track-text {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--text);
 }
 
-.start-action .btn {
-  width: 100%;
+/* 9. FAQ Accordion */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
 }
 
-.not-found-actions {
+.faq-alt {
+  margin-top: var(--space-4);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-item {
+  background-color: var(--surface-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-4) var(--space-6);
+  border: 0;
+  background-color: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-4);
+  cursor: pointer;
+}
+
+.faq-plus {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  background-color: var(--text);
+  border-radius: 2px;
+}
+
+.faq-plus::before {
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.faq-plus::after {
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-plus::after {
+  transform: scaleY(0);
+}
+
+.faq-panel {
+  padding: 0 var(--space-6) var(--space-4);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* 10. Closing CTA */
+.closing-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.closing-box .btn {
+  width: 100%;
 }
 
 /* Footer */
@@ -1068,14 +1299,162 @@ p {
   height: 64px;
 }
 
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(11, 21, 51, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 620px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: var(--surface-card);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.modal-sub {
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.modal-close {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.audio-box {
+  background-color: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.audio-box[hidden] {
+  display: none;
+}
+
+.audio-box audio {
+  width: 100%;
+  display: block;
+}
+
+.transcript-turn {
+  background-color: var(--bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: 0.9375rem;
+}
+
+.turn-speaker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: var(--space-1);
+}
+
+.turn-caller {
+  color: var(--text-muted);
+}
+
+.modal-foot .btn {
+  width: 100%;
+}
+
+/* Floating quick actions */
+.floating-controls {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.float-top,
+.float-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+
+.float-top {
+  background-color: var(--navy);
+  color: var(--text-on-navy);
+  border: 1.5px solid var(--line-on-navy);
+}
+
+.float-top[hidden] {
+  display: none;
+}
+
+.float-wa {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.float-wa:hover {
+  background-color: var(--accent-hover);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
 /* Desktop / PC wide layout */
 @media (min-width: 900px) {
   .container {
     padding-inline: var(--space-8);
-  }
-
-  .site-header {
-    padding-block: var(--space-4);
   }
 
   .site-nav {
@@ -1084,6 +1463,11 @@ p {
 
   .btn-header {
     display: inline-flex;
+  }
+
+  .menu-toggle,
+  .mobile-nav {
+    display: none;
   }
 
   .band {
@@ -1107,7 +1491,8 @@ p {
   }
 
   .hero-actions .btn,
-  .start-action .btn {
+  .closing-box .btn,
+  .demo-actions .btn {
     width: auto;
   }
 
@@ -1119,9 +1504,9 @@ p {
     max-width: 368px;
   }
 
-  .friction-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: var(--space-8);
+  .leak-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-6);
   }
 
   .split-grid {
@@ -1133,9 +1518,20 @@ p {
     order: -1;
   }
 
-  .demo-grid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-8);
+  }
+
+  .demo-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: stretch;
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
     align-items: stretch;
   }
 
@@ -1154,6 +1550,18 @@ p {
     border-top: 1px solid var(--line);
   }
 
+  .faq-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .closing-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .footer-inner {
     flex-direction: row;
     align-items: center;
@@ -1165,7 +1573,6 @@ p {
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

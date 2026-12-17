@@ -13,24 +13,21 @@
   <link rel="icon" type="image/svg+xml" href="assets/charis-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <!-- Reading progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky glass header -->
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Charis Digital Solutions home">
-        <img
-          class="brand-logo"
-          src="assets/charis-logo.svg"
-          alt=""
-          width="36"
-          height="36"
-          aria-hidden="true"
-        >
+        <img class="brand-logo" src="assets/charis-logo.svg" alt="" width="38" height="38" aria-hidden="true">
         <span class="brand-name">Charis Digital Solutions</span>
       </a>
 
@@ -50,14 +47,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            class="btn-icon"
-            src="assets/whatsapp-icon.svg"
-            alt=""
-            width="18"
-            height="18"
-            aria-hidden="true"
-          >
+          <img class="btn-icon" src="assets/whatsapp-icon.svg" alt="" width="18" height="18" aria-hidden="true">
           <span>Message us on WhatsApp</span>
         </a>
 
@@ -88,14 +78,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            class="btn-icon"
-            src="assets/whatsapp-icon.svg"
-            alt=""
-            width="18"
-            height="18"
-            aria-hidden="true"
-          >
+          <img class="btn-icon" src="assets/whatsapp-icon.svg" alt="" width="18" height="18" aria-hidden="true">
           <span>Message us on WhatsApp</span>
         </a>
       </div>
@@ -105,8 +88,9 @@
   <main id="main">
     <!-- 1. Hero -->
     <section id="top" class="band band-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <h1>
             Your calls and bookings, handled
             <span class="coral-underline">while you work.</span>
@@ -116,86 +100,103 @@
           </p>
           <div class="hero-actions">
             <a
-              class="btn btn-primary"
+              class="btn btn-primary btn-glow"
               href="https://wa.me/447586275299"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img
-                class="btn-icon"
-                src="assets/whatsapp-icon.svg"
-                alt=""
-                width="20"
-                height="20"
-                aria-hidden="true"
-              >
+              <img class="btn-icon" src="assets/whatsapp-icon.svg" alt="" width="20" height="20" aria-hidden="true">
               <span>Message us on WhatsApp</span>
             </a>
-            <a class="link-quiet" href="#demos">See live demos</a>
+            <a class="btn btn-ghost" href="#demos">See live demos</a>
           </div>
+          <p class="hero-micro">Try tapping the calendar and times on the phone preview.</p>
         </div>
 
-        <!-- One large visual at the top: a phone showing a booking -->
-        <div class="hero-visual">
-          <div class="phone-device" role="region" aria-label="Phone showing a Glam by Tolu booking screen">
-            <div class="phone-island" aria-hidden="true"></div>
-            <div class="phone-screen">
-              <div class="phone-statusbar" aria-hidden="true">
-                <span class="tabular">9:41</span>
-                <span>5G</span>
-              </div>
-
-              <div class="phone-biz">
-                <span class="phone-biz-badge" aria-hidden="true">GT</span>
-                <span class="phone-biz-name">Glam by Tolu</span>
-              </div>
-
-              <div class="phone-cal">
-                <div class="phone-cal-head">
-                  <span class="phone-cal-month">December 2026</span>
-                  <span class="phone-cal-tz">WAT</span>
+        <!-- Large interactive phone visual at the top -->
+        <div class="hero-visual reveal">
+          <div class="phone-stage">
+            <div class="phone-aura" aria-hidden="true"></div>
+            <div class="phone-device" role="region" aria-label="Interactive Glam by Tolu booking preview on a phone">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-statusbar" aria-hidden="true">
+                  <span class="tabular">9:41</span>
+                  <span>5G</span>
                 </div>
-                <div class="phone-cal-days" aria-hidden="true">
-                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+
+                <div class="phone-biz">
+                  <span class="phone-biz-badge" aria-hidden="true">GT</span>
+                  <div>
+                    <span class="phone-biz-name">Glam by Tolu</span>
+                    <span class="phone-biz-tag">demo</span>
+                  </div>
                 </div>
-                <div class="phone-cal-grid" role="group" aria-label="December 2026 dates">
-                  <span class="cal-num is-muted">21</span>
-                  <span class="cal-num">22</span>
-                  <span class="cal-num">23</span>
-                  <button type="button" class="cal-btn is-selected" data-hero-day="Thursday 24 December" aria-pressed="true">24</button>
-                  <button type="button" class="cal-btn" data-hero-day="Friday 25 December" aria-pressed="false">25</button>
-                  <button type="button" class="cal-btn" data-hero-day="Saturday 26 December" aria-pressed="false">26</button>
-                  <span class="cal-num">27</span>
+
+                <div class="phone-cal">
+                  <div class="phone-cal-head">
+                    <span class="phone-cal-month">December 2026</span>
+                    <span class="phone-cal-tz">WAT</span>
+                  </div>
+                  <div class="phone-cal-days" aria-hidden="true">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                  </div>
+                  <div class="phone-cal-grid" role="group" aria-label="December 2026 dates">
+                    <span class="cal-num is-muted">21</span>
+                    <span class="cal-num">22</span>
+                    <span class="cal-num">23</span>
+                    <button type="button" class="cal-btn is-selected" data-hero-day="Thursday 24 December" aria-pressed="true">24</button>
+                    <button type="button" class="cal-btn" data-hero-day="Friday 25 December" aria-pressed="false">25</button>
+                    <button type="button" class="cal-btn" data-hero-day="Saturday 26 December" aria-pressed="false">26</button>
+                    <span class="cal-num">27</span>
+                  </div>
+                </div>
+
+                <div class="phone-slots-head">
+                  <span id="hero-date-label">Thursday 24 December</span>
+                </div>
+
+                <div class="phone-slots-grid" role="group" aria-label="Available booking times">
+                  <button type="button" class="phone-slot is-selected" data-hero-slot="1:00 PM" aria-pressed="true">1:00 PM</button>
+                  <button type="button" class="phone-slot" data-hero-slot="1:15 PM" aria-pressed="false">1:15 PM</button>
+                  <button type="button" class="phone-slot" data-hero-slot="1:30 PM" aria-pressed="false">1:30 PM</button>
+                  <button type="button" class="phone-slot" data-hero-slot="1:45 PM" aria-pressed="false">1:45 PM</button>
+                  <button type="button" class="phone-slot" data-hero-slot="2:00 PM" aria-pressed="false">2:00 PM</button>
+                  <button type="button" class="phone-slot" data-hero-slot="2:15 PM" aria-pressed="false">2:15 PM</button>
+                </div>
+
+                <div class="phone-checkout">
+                  <div class="phone-price-row">
+                    <span>Total to pay</span>
+                    <span class="phone-price tabular">&#8358;150,000</span>
+                  </div>
+                  <p class="phone-service-meta" id="hero-booking-meta">Bridal Glam, wedding day (3h) — 1:00 PM</p>
+                  <button type="button" class="phone-confirm-btn" id="hero-confirm-btn">
+                    Confirm Booking
+                  </button>
+                </div>
+
+                <!-- Animated in-phone confirmation overlay -->
+                <div class="phone-toast" id="hero-phone-toast" aria-live="polite" hidden>
+                  <div class="phone-toast-check" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <p class="phone-toast-title">Booking confirmed</p>
+                  <p class="phone-toast-detail" id="hero-toast-detail">Thursday 24 December at 1:00 PM</p>
+                  <div class="phone-toast-actions">
+                    <a class="phone-toast-link" href="https://glambytolu.setmore.com/" target="_blank" rel="noopener noreferrer">Open live page</a>
+                    <button type="button" class="phone-toast-reset" id="hero-toast-reset">Pick another</button>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div class="phone-slots-head">
-                <span id="hero-date-label">Thursday 24 December</span>
-              </div>
-
-              <div class="phone-slots-grid" role="group" aria-label="Available booking times">
-                <button type="button" class="phone-slot is-selected" data-hero-slot="1:00 PM" aria-pressed="true">1:00 PM</button>
-                <button type="button" class="phone-slot" data-hero-slot="1:15 PM" aria-pressed="false">1:15 PM</button>
-                <button type="button" class="phone-slot" data-hero-slot="1:30 PM" aria-pressed="false">1:30 PM</button>
-                <button type="button" class="phone-slot" data-hero-slot="1:45 PM" aria-pressed="false">1:45 PM</button>
-                <button type="button" class="phone-slot" data-hero-slot="2:00 PM" aria-pressed="false">2:00 PM</button>
-                <button type="button" class="phone-slot" data-hero-slot="2:15 PM" aria-pressed="false">2:15 PM</button>
-              </div>
-
-              <div class="phone-checkout">
-                <div class="phone-price-row">
-                  <span>Total to pay</span>
-                  <span class="phone-price tabular">&#8358;150,000</span>
-                </div>
-                <p class="phone-service-meta" id="hero-booking-meta">Bridal Glam, wedding day (3h) — 1:00 PM</p>
-                <a
-                  class="phone-confirm-btn"
-                  href="https://glambytolu.setmore.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Confirm Booking
-                </a>
+            <!-- Floating confirmation chip on desktop -->
+            <div class="hero-float-card" aria-hidden="true">
+              <span class="live-dot"></span>
+              <div>
+                <p class="float-title">Booked automatically</p>
+                <p class="float-sub">No DM back-and-forth</p>
               </div>
             </div>
           </div>
@@ -206,7 +207,7 @@
     <!-- 2. Pain Points (Where bookings slip away) -->
     <section id="problem" class="band band-surface">
       <div class="container">
-        <div class="section-intro">
+        <div class="section-intro reveal">
           <h2>Where bookings slip away while you work.</h2>
           <p class="body-copy">
             When your hands are full with a client, the quiet admin gaps are what cost you the next booking.
@@ -214,88 +215,121 @@
         </div>
 
         <div class="leak-grid">
-          <div class="leak-card leak-wide">
+          <article class="leak-card leak-card-elevated reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
             <h3>Late replies in DMs</h3>
             <p class="leak-copy">
               Someone messages asking if Friday is free. You only see it hours later after your last client — by then, they booked somewhere else.
             </p>
-          </div>
+          </article>
 
-          <div class="leak-card leak-dark">
+          <article class="leak-card leak-dark reveal">
+            <div class="card-icon card-icon-coral" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
             <h3>Missed calls mid-appointment</h3>
             <p class="leak-copy">
               The phone rings while you are working. Nobody answers, and most callers hang up instead of trying again.
             </p>
-          </div>
+          </article>
 
-          <div class="leak-card">
+          <article class="leak-card leak-card-elevated reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
             <h3>Double bookings across chats and paper</h3>
             <p class="leak-copy">
               Matching WhatsApp messages, Instagram DMs, and a paper diary by hand turns into awkward apologies when two clients land on the same slot.
             </p>
-          </div>
+          </article>
 
-          <div class="leak-card">
+          <article class="leak-card leak-card-elevated reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
             <h3>Repeating prices and hours all day</h3>
             <p class="leak-copy">
               Typing out the same service list, durations, and consultation fees over and over between appointments steals hours from your week.
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Booking page (Interactive) -->
+    <!-- 3. Interactive Booking Page Sandbox -->
     <section id="booking" class="band band-light">
       <div class="container split-grid">
-        <div class="split-copy">
+        <div class="split-copy reveal">
           <h2>Clients choose their own time.</h2>
           <p class="body-copy">
             They pick a service and a slot, so you spend less time replying to DMs.
           </p>
-          <p class="hint-copy">Try tapping a day and time on the preview.</p>
+          <p class="hint-copy">Test the interactive booking flow right here — pick a service, day, and time.</p>
         </div>
 
-        <div class="split-visual">
-          <div class="schedule-board" role="region" aria-label="Interactive booking slot preview">
-            <div class="day-tabs" role="tablist" aria-label="Choose a day">
-              <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="Thu">Thu</button>
-              <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="Fri">Fri</button>
-              <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="Sat">Sat</button>
+        <div class="split-visual reveal">
+          <div class="schedule-board" role="region" aria-label="Interactive 3-step booking simulator">
+            <div class="sim-group">
+              <span class="sim-label">Service</span>
+              <div class="service-pills" role="group" aria-label="Choose a service">
+                <button type="button" class="service-pill is-active" data-sim-service="Bridal Consultation (45 min)" aria-pressed="true">Consultation</button>
+                <button type="button" class="service-pill" data-sim-service="Full Glam Session (90 min)" aria-pressed="false">Full Session</button>
+                <button type="button" class="service-pill" data-sim-service="Follow-up Visit (30 min)" aria-pressed="false">Follow-up</button>
+              </div>
             </div>
 
-            <div class="slot-picker" role="group" aria-label="Choose a time slot">
-              <button type="button" class="slot-choice" data-time="1:00 PM" aria-pressed="false">1:00 PM</button>
-              <button type="button" class="slot-choice is-active" data-time="1:15 PM" aria-pressed="true">1:15 PM</button>
-              <button type="button" class="slot-choice" data-time="2:00 PM" aria-pressed="false">2:00 PM</button>
-              <button type="button" class="slot-choice" data-time="3:30 PM" aria-pressed="false">3:30 PM</button>
+            <div class="sim-group">
+              <span class="sim-label">Day</span>
+              <div class="day-tabs" role="tablist" aria-label="Choose a day">
+                <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="Thu">Thu</button>
+                <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="Fri">Fri</button>
+                <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="Sat">Sat</button>
+              </div>
+            </div>
+
+            <div class="sim-group">
+              <span class="sim-label">Open slots</span>
+              <div class="slot-picker" role="group" aria-label="Choose a time slot">
+                <button type="button" class="slot-choice" data-time="1:00 PM" aria-pressed="false">1:00 PM</button>
+                <button type="button" class="slot-choice is-active" data-time="1:15 PM" aria-pressed="true">1:15 PM</button>
+                <button type="button" class="slot-choice" data-time="2:00 PM" aria-pressed="false">2:00 PM</button>
+                <button type="button" class="slot-choice" data-time="3:30 PM" aria-pressed="false">3:30 PM</button>
+              </div>
             </div>
 
             <div class="slot-confirmation" aria-live="polite">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="slot-status-text">Thu at 1:15 PM — booked without a single DM.</span>
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="slot-status-text">Bridal Consultation (45 min) — Thu at 1:15 PM, booked without a single DM.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Grace AI Receptionist (Interactive) -->
+    <!-- 4. Interactive Grace AI Receptionist -->
     <section id="grace" class="band band-navy">
+      <div class="navy-grid-bg" aria-hidden="true"></div>
       <div class="container split-grid split-reverse">
-        <div class="split-copy">
+        <div class="split-copy reveal">
           <h2>Meet Grace, your AI receptionist.</h2>
           <p class="body-copy">
             She answers calls, handles common questions and takes bookings.
           </p>
-          <p class="hint-copy hint-on-navy">Tap a caller question to see how she handles a real enquiry.</p>
+          <p class="hint-copy hint-on-navy">Tap a caller question to watch Grace respond live — or press Speak to hear it.</p>
         </div>
 
-        <div class="split-visual">
+        <div class="split-visual reveal">
           <div class="call-card" role="region" aria-label="Interactive AI receptionist call preview">
             <div class="call-head">
-              <span class="call-indicator" aria-hidden="true"></span>
-              <span class="call-title">Grace — Answering live</span>
+              <div class="call-head-left">
+                <span class="live-dot live-dot-coral" aria-hidden="true"></span>
+                <span class="call-title">Grace — Active Call</span>
+              </div>
+              <button type="button" class="speak-btn" id="speak-grace-btn" aria-label="Play spoken preview of Grace's reply">
+                Play voice
+              </button>
             </div>
 
             <div class="prompt-list" role="group" aria-label="Sample caller questions">
@@ -319,56 +353,58 @@
               </p>
             </div>
 
-            <div class="call-bars" aria-hidden="true">
-              <span style="height: 14px"></span>
-              <span style="height: 26px"></span>
-              <span style="height: 36px"></span>
-              <span style="height: 22px"></span>
-              <span style="height: 32px"></span>
-              <span style="height: 18px"></span>
-              <span style="height: 28px"></span>
-              <span style="height: 12px"></span>
+            <div class="call-bars" id="call-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. What Changes (Before vs With Charis) -->
+    <!-- 5. Interactive Day-in-the-Life Toggle (Before vs With Charis) -->
     <section id="outcomes" class="band band-navy-raised">
       <div class="container">
-        <div class="section-intro">
-          <h2>What changes once your setup is live.</h2>
-        </div>
-
-        <div class="compare-grid">
-          <div class="compare-col compare-before">
-            <h3>Before Charis</h3>
-            <ul class="compare-list">
-              <li>Clients wait hours for a reply in Instagram or WhatsApp DMs.</li>
-              <li>Phone calls go unanswered whenever you are with a customer.</li>
-              <li>You repeat the same prices and available times all day.</li>
-              <li>Appointments live across chats, sticky notes, and memory.</li>
-            </ul>
+        <div class="outcomes-head reveal">
+          <div>
+            <h2>What changes once your setup is live.</h2>
+            <p class="body-copy">Switch between a typical workday before and after Charis.</p>
           </div>
 
-          <div class="compare-col compare-after">
-            <h3>With Charis</h3>
-            <ul class="compare-list">
-              <li>One link lets clients see services, prices, and open times immediately.</li>
-              <li>Grace picks up calls, answers common questions, and captures bookings.</li>
-              <li>Every slot is recorded cleanly with no double bookings.</li>
-              <li>You stay focused on your work and check your calendar when ready.</li>
-            </ul>
+          <div class="mode-switch" role="tablist" aria-label="Compare workday before and with Charis">
+            <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="with">With Charis</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="before">Before Charis</button>
+          </div>
+        </div>
+
+        <div class="day-timeline reveal" id="day-timeline" aria-live="polite">
+          <div class="day-event">
+            <span class="day-time tabular">9:15 AM</span>
+            <h3 class="day-title">Client sends an Instagram DM</h3>
+            <p class="day-desc">They tap your bio link, see your prices and open times, and book Friday 1:15 PM in under a minute.</p>
+          </div>
+          <div class="day-event">
+            <span class="day-time tabular">12:30 PM</span>
+            <h3 class="day-title">Phone rings while you are with a client</h3>
+            <p class="day-desc">Grace answers on the first ring, explains consultation pricing, and captures their Tuesday 11:00 AM booking.</p>
+          </div>
+          <div class="day-event">
+            <span class="day-time tabular">3:40 PM</span>
+            <h3 class="day-title">Two clients want the same afternoon</h3>
+            <p class="day-desc">Your calendar locks taken slots automatically — zero double bookings and zero awkward apology texts.</p>
+          </div>
+          <div class="day-event">
+            <span class="day-time tabular">6:30 PM</span>
+            <h3 class="day-title">You finish for the day</h3>
+            <p class="day-desc">Your next day's appointments are already confirmed on your calendar without an hour of evening DM replies.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. See it work (Live Demos + Proof Modal) -->
+    <!-- 6. See it work (Live Demos + Real Call Modal) -->
     <section id="demos" class="band band-light">
       <div class="container">
-        <div class="section-intro">
+        <div class="section-intro reveal">
           <h2>See it work</h2>
           <p class="body-copy">
             Two demo projects: Glam by Tolu (makeup bookings) and BrightSmile Dental (voice receptionist).
@@ -376,7 +412,7 @@
         </div>
 
         <div class="demo-grid">
-          <article class="demo-card demo-card-primary">
+          <article class="demo-card demo-card-primary reveal">
             <div class="demo-head">
               <h3>Glam by Tolu</h3>
               <span class="demo-tag">demo</span>
@@ -404,7 +440,7 @@
             </div>
           </article>
 
-          <article class="demo-card demo-card-secondary">
+          <article class="demo-card demo-card-secondary reveal">
             <div class="demo-head">
               <h3>BrightSmile Dental</h3>
               <span class="demo-tag demo-tag-navy">demo</span>
@@ -422,7 +458,7 @@
             </div>
             <div class="demo-actions">
               <button type="button" class="btn btn-on-navy" id="open-call-modal">
-                Read real demo call transcript
+                Open real demo call walkthrough
               </button>
             </div>
           </article>
@@ -430,10 +466,10 @@
       </div>
     </section>
 
-    <!-- 7. Pricing -->
+    <!-- 7. Interactive Pricing -->
     <section id="pricing" class="band band-surface">
       <div class="container">
-        <div class="section-intro">
+        <div class="section-intro reveal">
           <h2>Straightforward setup pricing.</h2>
           <p class="body-copy">
             One-off setup packages. Tell us your services, we set everything up, and you test it before clients see it.
@@ -441,7 +477,7 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="price-card">
+          <article class="price-card reveal">
             <div class="price-head">
               <h3>Booking Page</h3>
               <p class="price-amount tabular">&pound;149</p>
@@ -463,7 +499,7 @@
             </a>
           </article>
 
-          <article class="price-card">
+          <article class="price-card reveal">
             <div class="price-head">
               <h3>Grace AI Receptionist</h3>
               <p class="price-amount tabular">&pound;249</p>
@@ -485,7 +521,7 @@
             </a>
           </article>
 
-          <article class="price-card price-card-featured">
+          <article class="price-card price-card-featured reveal">
             <div class="price-head">
               <h3>Complete Calls &amp; Bookings</h3>
               <p class="price-amount tabular">&pound;349</p>
@@ -498,7 +534,7 @@
               <li>Full walkthrough and live test before launch</li>
             </ul>
             <a
-              class="btn btn-primary price-btn"
+              class="btn btn-primary btn-glow price-btn"
               href="https://wa.me/447586275299?text=Hi%20Charis%2C%20I%27m%20interested%20in%20the%20%C2%A3349%20Complete%20Calls%20%26%20Bookings%20setup."
               target="_blank"
               rel="noopener noreferrer"
@@ -513,14 +549,14 @@
     <!-- 8. Getting started -->
     <section id="start" class="band band-light">
       <div class="container start-wrap">
-        <div class="start-head">
+        <div class="start-head reveal">
           <h2>Getting started</h2>
           <p class="start-lead">
             Tell us your services. We set everything up. You test it before clients see it.
           </p>
         </div>
 
-        <ol class="journey-track" aria-label="How setup works">
+        <ol class="journey-track reveal" aria-label="How setup works">
           <li class="track-step">
             <span class="track-dot" aria-hidden="true"></span>
             <span class="track-text">Tell us your services.</span>
@@ -529,7 +565,7 @@
             <span class="track-dot" aria-hidden="true"></span>
             <span class="track-text">We set everything up.</span>
           </li>
-          <li class="track-step">
+          <li class="track-step track-step-final">
             <span class="track-dot track-dot-highlight" aria-hidden="true"></span>
             <span class="track-text">You test it before clients see it.</span>
           </li>
@@ -537,10 +573,10 @@
       </div>
     </section>
 
-    <!-- 9. FAQ Accordion -->
+    <!-- 9. Smooth Animated FAQ Accordion -->
     <section id="faq" class="band band-surface">
       <div class="container faq-grid">
-        <div class="faq-intro">
+        <div class="faq-intro reveal">
           <h2>Before you reach out.</h2>
           <p class="body-copy">
             Straight answers to the questions business owners ask before we get started.
@@ -558,14 +594,16 @@
           </p>
         </div>
 
-        <div class="faq-list" id="faq-list">
-          <div class="faq-item">
+        <div class="faq-list reveal" id="faq-list">
+          <div class="faq-item is-open">
             <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
               <span>Do I need to be technical to use this?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
             <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
-              <p>No. You send us your services, prices, and working hours over WhatsApp. We configure everything and hand you a link and number ready to use.</p>
+              <div class="faq-panel-inner">
+                <p>No. You send us your services, prices, and working hours over WhatsApp. We configure everything and hand you a link and number ready to use.</p>
+              </div>
             </div>
           </div>
 
@@ -574,8 +612,10 @@
               <span>Can I test everything before clients see it?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
-              <p>Yes. You test both the booking page and Grace yourself first so we can adjust wording, timings, or rules until you are happy with it.</p>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>Yes. You test both the booking page and Grace yourself first so we can adjust wording, timings, or rules until you are happy with it.</p>
+              </div>
             </div>
           </div>
 
@@ -584,8 +624,10 @@
               <span>Will I still have control over my calendar?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
-              <p>Always. You decide your opening hours, buffer times, and days off. You can block out personal time whenever you need to.</p>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>Always. You decide your opening hours, buffer times, and days off. You can block out personal time whenever you need to.</p>
+              </div>
             </div>
           </div>
 
@@ -594,8 +636,10 @@
               <span>What if a caller asks Grace something outside the script?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
-              <p>Grace takes their name, number, and question clearly so your team can follow up — she never guesses or makes up prices or policies.</p>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p>Grace takes their name, number, and question clearly so your team can follow up — she never guesses or makes up prices or policies.</p>
+              </div>
             </div>
           </div>
 
@@ -604,8 +648,10 @@
               <span>Can my services or prices be updated later?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
-              <p>Yes. Whenever your services, prices, or hours change, they can be updated cleanly without rebuilding from scratch.</p>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel-inner">
+                <p>Yes. Whenever your services, prices, or hours change, they can be updated cleanly without rebuilding from scratch.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -614,7 +660,7 @@
 
     <!-- 10. Final Conversion Band -->
     <section class="band band-navy-raised">
-      <div class="container closing-box">
+      <div class="container closing-box reveal">
         <div>
           <h2>Ready to handle calls and bookings without stopping work?</h2>
           <p class="body-copy">
@@ -622,19 +668,12 @@
           </p>
         </div>
         <a
-          class="btn btn-primary"
+          class="btn btn-primary btn-glow"
           href="https://wa.me/447586275299"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            class="btn-icon"
-            src="assets/whatsapp-icon.svg"
-            alt=""
-            width="20"
-            height="20"
-            aria-hidden="true"
-          >
+          <img class="btn-icon" src="assets/whatsapp-icon.svg" alt="" width="20" height="20" aria-hidden="true">
           <span>Message us on WhatsApp</span>
         </a>
       </div>
@@ -645,14 +684,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img
-          class="footer-logo"
-          src="assets/charis-logo.svg"
-          alt=""
-          width="32"
-          height="32"
-          aria-hidden="true"
-        >
+        <img class="footer-logo" src="assets/charis-logo.svg" alt="" width="32" height="32" aria-hidden="true">
         <p class="footer-line">A little more grace on every call.</p>
       </div>
 
@@ -663,14 +695,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
-            class="btn-icon"
-            src="assets/whatsapp-icon.svg"
-            alt=""
-            width="18"
-            height="18"
-            aria-hidden="true"
-          >
+          <img class="btn-icon" src="assets/whatsapp-icon.svg" alt="" width="18" height="18" aria-hidden="true">
           <span>WhatsApp +44 7586 275299</span>
         </a>
         <a
@@ -693,7 +718,7 @@
     </div>
   </footer>
 
-  <!-- BrightSmile Dental Real Call Transcript Modal -->
+  <!-- BrightSmile Dental Real Call Modal -->
   <div class="modal-backdrop" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-modal-title" hidden>
     <div class="modal-dialog">
       <div class="modal-head">

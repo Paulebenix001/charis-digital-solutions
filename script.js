@@ -38,7 +38,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     reveals.forEach(function (el) {
       revealObserver.observe(el);
@@ -68,18 +68,41 @@
     });
   }
 
-  /* 1. Hero interactive phone + in-phone confirmation overlay */
+  /* Interactive Booking Phone + Service Selector */
+  const servicePills = document.querySelectorAll(".service-pill");
   const heroDays = document.querySelectorAll(".cal-btn");
   const heroSlots = document.querySelectorAll(".phone-slot");
   const heroDateLabel = document.getElementById("hero-date-label");
+  const heroPriceLabel = document.getElementById("hero-price-label");
   const heroMeta = document.getElementById("hero-booking-meta");
   const heroConfirmBtn = document.getElementById("hero-confirm-btn");
   const heroToast = document.getElementById("hero-phone-toast");
   const heroToastDetail = document.getElementById("hero-toast-detail");
   const heroToastReset = document.getElementById("hero-toast-reset");
 
+  let activeService = "Bridal Glam, wedding day (3h)";
   let heroDayText = "Thursday 24 December";
   let heroSlotTime = "1:00 PM";
+
+  function updatePhoneMeta() {
+    if (heroMeta) {
+      heroMeta.textContent = activeService + " — " + heroSlotTime;
+    }
+  }
+
+  servicePills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      activeService = pill.getAttribute("data-sim-service") || activeService;
+      const price = pill.getAttribute("data-sim-price");
+      servicePills.forEach(function (p) {
+        const c = p === pill;
+        p.classList.toggle("is-active", c);
+        p.setAttribute("aria-pressed", c ? "true" : "false");
+      });
+      if (heroPriceLabel && price) heroPriceLabel.textContent = price;
+      updatePhoneMeta();
+    });
+  });
 
   heroDays.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -101,14 +124,14 @@
         b.classList.toggle("is-selected", c);
         b.setAttribute("aria-pressed", c ? "true" : "false");
       });
-      if (heroMeta) heroMeta.textContent = "Bridal Glam, wedding day (3h) — " + heroSlotTime;
+      updatePhoneMeta();
     });
   });
 
   if (heroConfirmBtn && heroToast) {
     heroConfirmBtn.addEventListener("click", function () {
       if (heroToastDetail) {
-        heroToastDetail.textContent = heroDayText + " at " + heroSlotTime;
+        heroToastDetail.textContent = activeService + " · " + heroDayText + " at " + heroSlotTime;
       }
       heroToast.hidden = false;
     });
@@ -119,76 +142,7 @@
     });
   }
 
-  /* 2. Interactive 3-step booking simulator */
-  const servicePills = document.querySelectorAll(".service-pill");
-  const dayTabs = document.querySelectorAll(".day-tab");
-  const slotButtons = document.querySelectorAll(".slot-choice");
-  const slotStatus = document.getElementById("slot-status-text");
-
-  const slotsByDay = {
-    Thu: ["1:00 PM", "1:15 PM", "2:00 PM", "3:30 PM"],
-    Fri: ["9:30 AM", "11:00 AM", "1:00 PM", "4:00 PM"],
-    Sat: ["10:00 AM", "11:30 AM", "1:30 PM", "3:00 PM"]
-  };
-  let activeService = "Bridal Consultation (45 min)";
-  let activeDay = "Thu";
-  let activeTime = "1:15 PM";
-
-  function updateSlotStatus() {
-    if (slotStatus) {
-      slotStatus.textContent = activeService + " — " + activeDay + " at " + activeTime + ", booked without a single DM.";
-    }
-  }
-
-  servicePills.forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      activeService = pill.getAttribute("data-sim-service") || activeService;
-      servicePills.forEach(function (p) {
-        const c = p === pill;
-        p.classList.toggle("is-active", c);
-        p.setAttribute("aria-pressed", c ? "true" : "false");
-      });
-      updateSlotStatus();
-    });
-  });
-
-  dayTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      const day = tab.getAttribute("data-day");
-      if (!day || !slotsByDay[day]) return;
-      activeDay = day;
-      dayTabs.forEach(function (t) {
-        const c = t === tab;
-        t.classList.toggle("is-active", c);
-        t.setAttribute("aria-selected", c ? "true" : "false");
-      });
-      const times = slotsByDay[day];
-      slotButtons.forEach(function (btn, idx) {
-        const label = times[idx] || times[0];
-        btn.textContent = label;
-        btn.setAttribute("data-time", label);
-        const s = idx === 1;
-        btn.classList.toggle("is-active", s);
-        btn.setAttribute("aria-pressed", s ? "true" : "false");
-        if (s) activeTime = label;
-      });
-      updateSlotStatus();
-    });
-  });
-
-  slotButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeTime = btn.getAttribute("data-time") || btn.textContent;
-      slotButtons.forEach(function (b) {
-        const s = b === btn;
-        b.classList.toggle("is-active", s);
-        b.setAttribute("aria-pressed", s ? "true" : "false");
-      });
-      updateSlotStatus();
-    });
-  });
-
-  /* 3. Interactive Grace call preview + voice playback + live equalizer */
+  /* Interactive Grace call preview + voice playback + live equalizer */
   const promptButtons = document.querySelectorAll(".prompt-btn");
   const replyText = document.getElementById("grace-reply-text");
   const outcomeText = document.getElementById("grace-outcome-text");
@@ -256,9 +210,13 @@
     });
   }
 
-  /* 4. Interactive Workday Before vs With Charis toggle */
+  /* Sliding Workday Carousel (With Charis vs Before Charis) */
   const modeBtns = document.querySelectorAll(".mode-btn");
   const dayTimeline = document.getElementById("day-timeline");
+  const slidePrev = document.getElementById("slide-prev");
+  const slideNext = document.getElementById("slide-next");
+  const sliderDots = document.getElementById("slider-dots");
+
   const timelineData = {
     with: [
       { time: "9:15 AM", title: "Client sends an Instagram DM", desc: "They tap your bio link, see your prices and open times, and book Friday 1:15 PM in under a minute." },
@@ -274,31 +232,98 @@
     ]
   };
 
+  let currentMode = "with";
+  let slideIndex = 0;
+
+  function maxSlideIndex() {
+    const items = timelineData[currentMode];
+    const perView = window.innerWidth >= 900 ? 2 : 1;
+    return Math.max(0, items.length - perView);
+  }
+
+  function updateSliderPosition() {
+    if (!dayTimeline) return;
+    const maxIdx = maxSlideIndex();
+    if (slideIndex > maxIdx) slideIndex = maxIdx;
+    const firstCard = dayTimeline.querySelector(".day-event");
+    const stepPx = firstCard ? firstCard.getBoundingClientRect().width + 24 : 0;
+    dayTimeline.style.transform = "translateX(" + -(slideIndex * stepPx) + "px)";
+
+    if (sliderDots) {
+      sliderDots.querySelectorAll(".slider-dot").forEach(function (dot, idx) {
+        const active = idx === slideIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+  }
+
+  function renderSlides() {
+    if (!dayTimeline) return;
+    const items = timelineData[currentMode];
+    dayTimeline.innerHTML = items
+      .map(function (it) {
+        return (
+          '<article class="day-event">' +
+          '<span class="day-time tabular">' + it.time + "</span>" +
+          '<h3 class="day-title">' + it.title + "</h3>" +
+          '<p class="day-desc">' + it.desc + "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    if (sliderDots) {
+      const count = maxSlideIndex() + 1;
+      sliderDots.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slider-dot" + (i === slideIndex ? " is-active" : "");
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+        dot.setAttribute("aria-selected", i === slideIndex ? "true" : "false");
+        dot.addEventListener("click", function () {
+          slideIndex = i;
+          updateSliderPosition();
+        });
+        sliderDots.appendChild(dot);
+      }
+    }
+    updateSliderPosition();
+  }
+
   modeBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const mode = btn.getAttribute("data-mode");
-      const items = timelineData[mode];
-      if (!items || !dayTimeline) return;
+      if (!timelineData[mode]) return;
+      currentMode = mode;
+      slideIndex = 0;
       modeBtns.forEach(function (b) {
         const c = b === btn;
         b.classList.toggle("is-active", c);
         b.setAttribute("aria-selected", c ? "true" : "false");
       });
-      dayTimeline.innerHTML = items
-        .map(function (it) {
-          return (
-            '<div class="day-event">' +
-            '<span class="day-time tabular">' + it.time + "</span>" +
-            '<h3 class="day-title">' + it.title + "</h3>" +
-            '<p class="day-desc">' + it.desc + "</p>" +
-            "</div>"
-          );
-        })
-        .join("");
+      renderSlides();
     });
   });
 
-  /* 5. Smooth single-open FAQ accordion */
+  if (slidePrev) {
+    slidePrev.addEventListener("click", function () {
+      slideIndex = slideIndex <= 0 ? maxSlideIndex() : slideIndex - 1;
+      updateSliderPosition();
+    });
+  }
+  if (slideNext) {
+    slideNext.addEventListener("click", function () {
+      slideIndex = slideIndex >= maxSlideIndex() ? 0 : slideIndex + 1;
+      updateSliderPosition();
+    });
+  }
+  window.addEventListener("resize", renderSlides);
+  renderSlides();
+
+  /* Smooth single-open FAQ accordion */
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach(function (item) {
     const trigger = item.querySelector(".faq-trigger");
@@ -317,7 +342,7 @@
     });
   });
 
-  /* 6. BrightSmile Dental real demo call modal */
+  /* BrightSmile Dental real demo call modal */
   const openModalBtn = document.getElementById("open-call-modal");
   const closeModalBtn = document.getElementById("close-call-modal");
   const callModal = document.getElementById("call-modal");
@@ -351,7 +376,7 @@
     });
   }
 
-  /* 7. Scroll wayfinding */
+  /* Scroll wayfinding */
   const navLinks = document.querySelectorAll(".site-nav a");
   const sections = Array.from(navLinks)
     .map(function (link) {

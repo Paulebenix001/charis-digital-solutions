@@ -151,16 +151,16 @@
 
   const graceResponses = {
     braces: {
-      reply: "Metal braces start from 650,000 naira and usually take 12 to 24 months. A consultation of 15,000 naira comes first. Would you like me to book that for you?",
-      outcome: "Outcome: Question answered clearly and caller guided straight to booking."
+      reply: "We offer metal braces from 650,000 naira and clear aligners from 1,200,000 naira. Treatment takes 12 to 24 months, and a 15,000 naira consultation comes first. Would you like to book?",
+      outcome: "Outcome: Both options quoted accurately and caller guided straight to booking."
     },
     book: {
-      reply: "Next Tuesday is the 8th of December, and 11:00 AM is within our opening hours. May I take your full name and phone number to confirm your consultation?",
-      outcome: "Outcome: Appointment request recorded with full caller details."
+      reply: "The 10th of December is a Thursday, and 10:30 in the morning is within our opening hours. May I take your full name and phone number to confirm?",
+      outcome: "Outcome: Opening hours checked and Thursday 10 Dec 10:30 AM logged."
     },
     hours: {
-      reply: "Yes, we are open Saturday from 9:00 AM to 4:00 PM. Would you like me to hold a slot for you?",
-      outcome: "Outcome: Common question answered live with zero missed call."
+      reply: "No problem — thank you for correcting me. Let me read your name spelling and phone number back slowly to be 100% sure I have them right.",
+      outcome: "Outcome: Self-corrects gracefully and confirms accurate caller details."
     }
   };
   let activePromptKey = "braces";

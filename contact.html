@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Free Consultation — Charis Digital Solutions</title>
+  <meta name="description" content="Book a free consultation with Charis Digital Solutions for smart booking systems, workflow automation, or AI customer solutions.">
+  <meta name="theme-color" content="#0B1533">
+  <link rel="icon" type="image/svg+xml" href="assets/charis-logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/charis-logo.svg" alt="" width="34" height="34" aria-hidden="true"><span>Charis Digital Solutions</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a><a href="booking-systems.html">Booking Systems</a><a href="workflow-automation.html">Automation</a><a href="ai-solutions.html">AI Solutions</a><a href="demos.html">Demos</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-header" href="https://wa.me/447586275299" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" hidden><div class="container mobile-nav-inner"><a href="index.html">Home</a><a href="booking-systems.html">Booking Systems</a><a href="workflow-automation.html">Automation</a><a href="ai-solutions.html">AI Solutions</a><a href="demos.html">Demos</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></div></nav>
+  </header>
+
+  <main id="main">
+    <section class="band band-light">
+      <div class="container two-col">
+        <div class="reveal">
+          <h1>Book a Free Consultation</h1>
+          <p class="lead">Tell us a little about your business and what you want to simplify. Submitting this form formats your enquiry straight into WhatsApp so we can reply quickly with a tailored walkthrough.</p>
+
+          <div class="panel" style="margin-top: var(--s6);">
+            <h3>Direct Contact</h3>
+            <ul class="check-list">
+              <li><strong>WhatsApp:</strong> <a href="https://wa.me/447586275299" target="_blank" rel="noopener noreferrer">+44 7586 275299</a></li>
+              <li><strong>Email (editable in config.js):</strong> hello@charisdigitalsolutions.com</li>
+              <li><strong>Service area:</strong> UK &amp; remote international support</li>
+            </ul>
+            <a class="footer-qr-wrap" href="https://wa.me/447586275299" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp QR code">
+              <img src="assets/whatsapp-qr.svg" alt="WhatsApp QR code" width="72" height="72">
+            </a>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="charis-contact-form" novalidate>
+          <div class="form-field">
+            <label for="f-name">Your name *</label>
+            <input type="text" id="f-name" name="name" required autocomplete="name" placeholder="e.g. Tolu Adeyemi">
+          </div>
+          <div class="form-field">
+            <label for="f-business">Business name</label>
+            <input type="text" id="f-business" name="business" autocomplete="organization" placeholder="e.g. Glam by Tolu">
+          </div>
+          <div class="form-field">
+            <label for="f-email">Email address *</label>
+            <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="you@business.com">
+          </div>
+          <div class="form-field">
+            <label for="f-type">Business type</label>
+            <select id="f-type" name="type">
+              <option value="Hair Salon">Hair Salon</option>
+              <option value="Barbershop">Barbershop</option>
+              <option value="Beauty / Nails / Makeup">Beauty / Nails / Makeup</option>
+              <option value="Photography">Photography</option>
+              <option value="Consultant / Coach / Clinic">Consultant / Coach / Clinic</option>
+              <option value="Other Service Business">Other Service Business</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f-service">Service of interest</label>
+            <select id="f-service" name="service">
+              <option value="Starter Booking Setup (£149)">Starter Booking Setup (£149)</option>
+              <option value="Pro Booking Setup (£249)">Pro Booking Setup (£249)</option>
+              <option value="Automation Solutions (From £399)">Automation Solutions (From £399)</option>
+              <option value="AI Customer / Voice Solution">AI Customer / Voice Solution</option>
+              <option value="Free Consultation (Not sure yet)">Free Consultation (Not sure yet)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f-notes">Brief description of your requirement</label>
+            <textarea id="f-notes" name="notes" rows="4" placeholder="Tell us how customers currently book or enquire, and what you want to improve."></textarea>
+          </div>
+          <p class="form-err" id="form-error" hidden></p>
+          <p class="form-msg" id="form-success" hidden></p>
+          <button type="submit" class="btn btn-primary">Send Enquiry via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <p>&copy; 2026 Charis Digital Solutions · <a href="index.html">Home</a></p>
+      <p>Founded by <a href="https://oluwatosin-iyiola.pages.dev" data-founder-link target="_blank" rel="noopener noreferrer">Oluwatosin Iyiola</a>.</p>
+    </div>
+  </footer>
+  <script src="config.js"></script><script src="script.js"></script>
+</body>
+</html>

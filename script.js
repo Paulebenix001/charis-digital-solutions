@@ -1,13 +1,22 @@
 (function () {
   const cfg = window.CHARIS_CONFIG || {};
 
-  /* Populate centralised prices & links from config.js */
+  /* Populate centralised prices, email & founder links from config.js */
   document.querySelectorAll("[data-price]").forEach(function (el) {
     const key = el.getAttribute("data-price");
     if (cfg.prices && cfg.prices[key]) el.textContent = cfg.prices[key];
   });
   document.querySelectorAll("[data-founder-link]").forEach(function (el) {
     if (cfg.founderSiteUrl) el.setAttribute("href", cfg.founderSiteUrl);
+  });
+  document.querySelectorAll("[data-charis-email]").forEach(function (el) {
+    if (cfg.email) {
+      el.textContent = cfg.email;
+      if (el.tagName === "A") el.setAttribute("href", "mailto:" + cfg.email);
+    }
+  });
+  document.querySelectorAll("[data-wa-link]").forEach(function (el) {
+    if (cfg.whatsappBaseUrl) el.setAttribute("href", cfg.whatsappBaseUrl);
   });
 
   /* Progress bar + sticky header + back to top */
@@ -112,32 +121,135 @@
     });
   });
 
-  /* Voice Demo Modal */
-  const openVoice = document.querySelectorAll("[data-open-voice-modal]");
-  const voiceModal = document.getElementById("voice-modal");
-  const closeVoice = document.getElementById("close-voice-modal");
+  /* Generic Modal System (Voice, SamTos Prototype, Photography Prototype, Workflow Simulator) */
   const demoAudio = document.getElementById("demo-audio");
-  function hideVoice() {
-    if (!voiceModal) return;
+  function closeAllModals() {
     if (demoAudio && !demoAudio.paused) demoAudio.pause();
-    voiceModal.hidden = true;
+    document.querySelectorAll(".modal-backdrop").forEach(function (m) { m.hidden = true; });
   }
-  openVoice.forEach(function (btn) {
+  document.querySelectorAll("[data-open-modal]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (voiceModal) { voiceModal.hidden = false; if (closeVoice) closeVoice.focus(); }
+      const id = btn.getAttribute("data-open-modal");
+      const modal = document.getElementById(id);
+      if (modal) {
+        closeAllModals();
+        modal.hidden = false;
+        const closeBtn = modal.querySelector("[data-close-modal]");
+        if (closeBtn) closeBtn.focus();
+      }
     });
   });
-  if (closeVoice) closeVoice.addEventListener("click", hideVoice);
-  if (voiceModal) voiceModal.addEventListener("click", function (e) { if (e.target === voiceModal) hideVoice(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && voiceModal && !voiceModal.hidden) hideVoice(); });
+  /* Keep backwards compatibility with data-open-voice-modal */
+  document.querySelectorAll("[data-open-voice-modal]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const modal = document.getElementById("voice-modal");
+      if (modal) {
+        closeAllModals();
+        modal.hidden = false;
+        const closeBtn = modal.querySelector(".modal-close");
+        if (closeBtn) closeBtn.focus();
+      }
+    });
+  });
+  document.querySelectorAll("[data-close-modal], #close-voice-modal").forEach(function (btn) {
+    btn.addEventListener("click", closeAllModals);
+  });
+  document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeAllModals(); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAllModals(); });
 
-  /* Contact & Consultation Form (validates and routes to WhatsApp or configured endpoint) */
+  /* Interactive Booking Prototype Modals (SamTos Hair Salon & Photography) */
+  document.querySelectorAll("[data-proto-form]").forEach(function (wrap) {
+    const groups = wrap.querySelectorAll("[data-proto-group]");
+    const confirmBtn = wrap.querySelector("[data-proto-confirm]");
+    const resultEl = wrap.querySelector("[data-proto-result]");
+
+    groups.forEach(function (group) {
+      const buttons = group.querySelectorAll(".proto-btn");
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) { x.classList.remove("is-active"); });
+          b.classList.add("is-active");
+          if (resultEl) resultEl.hidden = true;
+        });
+      });
+    });
+
+    if (confirmBtn && resultEl) {
+      confirmBtn.addEventListener("click", function () {
+        const chosen = [];
+        groups.forEach(function (group) {
+          const active = group.querySelector(".proto-btn.is-active");
+          if (active) chosen.push(active.getAttribute("data-val") || active.textContent.trim());
+        });
+        resultEl.textContent = "Prototype confirmation: " + chosen.join(" · ") + ". Automated confirmation & reminder would be sent to the customer.";
+        resultEl.hidden = false;
+      });
+    }
+  });
+
+  /* Interactive Workflow Simulator Modal */
+  const wfRunBtn = document.getElementById("wf-sim-run");
+  const wfResetBtn = document.getElementById("wf-sim-reset");
+  const wfSteps = document.querySelectorAll("#wf-sim-list .wf-sim-step");
+  if (wfRunBtn && wfSteps.length) {
+    wfRunBtn.addEventListener("click", function () {
+      wfSteps.forEach(function (s) {
+        s.classList.remove("is-done");
+        const st = s.querySelector(".wf-status");
+        if (st) st.textContent = "Pending";
+      });
+      wfSteps.forEach(function (s, idx) {
+        setTimeout(function () {
+          s.classList.add("is-done");
+          const st = s.querySelector(".wf-status");
+          if (st) st.textContent = "Completed";
+        }, idx * 240);
+      });
+    });
+  }
+  if (wfResetBtn && wfSteps.length) {
+    wfResetBtn.addEventListener("click", function () {
+      wfSteps.forEach(function (s) {
+        s.classList.remove("is-done");
+        const st = s.querySelector(".wf-status");
+        if (st) st.textContent = "Pending";
+      });
+    });
+  }
+
+  /* Contact & Consultation Form */
   const contactForm = document.getElementById("charis-contact-form");
   if (contactForm) {
+    const serviceSelect = document.getElementById("f-service");
     const errEl = document.getElementById("form-error");
     const okEl = document.getElementById("form-success");
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
+    const emailBtn = document.getElementById("contact-email-btn");
+
+    /* Sync package select labels with config.js prices */
+    if (serviceSelect && cfg.prices) {
+      Array.from(serviceSelect.options).forEach(function (opt) {
+        const key = opt.getAttribute("data-price-option");
+        if (key && cfg.prices[key]) {
+          const base = opt.getAttribute("data-base-label") || opt.textContent;
+          opt.textContent = base + " (" + cfg.prices[key] + ")";
+          opt.value = opt.textContent;
+        }
+      });
+
+      /* Preselect service from ?package= URL query parameter */
+      const params = new URLSearchParams(window.location.search);
+      const pkg = (params.get("package") || "").toLowerCase();
+      if (pkg) {
+        const match = Array.from(serviceSelect.options).find(function (opt) {
+          return opt.value.toLowerCase().includes(pkg) || opt.textContent.toLowerCase().includes(pkg);
+        });
+        if (match) serviceSelect.value = match.value;
+      }
+    }
+
+    function readAndValidate() {
       const name = (document.getElementById("f-name")?.value || "").trim();
       const biz = (document.getElementById("f-business")?.value || "").trim();
       const email = (document.getElementById("f-email")?.value || "").trim();
@@ -148,7 +260,7 @@
       if (!name || !email || !email.includes("@")) {
         if (errEl) { errEl.textContent = "Please enter your name and a valid email address."; errEl.hidden = false; }
         if (okEl) okEl.hidden = true;
-        return;
+        return null;
       }
       if (errEl) errEl.hidden = true;
       const msg =
@@ -156,14 +268,36 @@
         "Name: " + name + (biz ? " (" + biz + ")" : "") + "\n" +
         "Email: " + email + "\n" +
         "Business type: " + type + "\n" +
-        "Service: " + service +
-        (notes ? "\nDetails: " + notes : "");
-      const waUrl = (cfg.whatsappBaseUrl || "https://wa.me/447586275299") + "?text=" + encodeURIComponent(msg);
+        "Service required: " + service +
+        (notes ? "\nBrief description: " + notes : "");
+      return { name: name, biz: biz, email: email, type: type, service: service, notes: notes, msg: msg };
+    }
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = readAndValidate();
+      if (!data) return;
+      const waUrl = (cfg.whatsappBaseUrl || "https://wa.me/447586275299") + "?text=" + encodeURIComponent(data.msg);
       window.open(waUrl, "_blank", "noopener,noreferrer");
       if (okEl) {
-        okEl.textContent = "Your enquiry has been formatted in WhatsApp — send the message there and we will reply promptly.";
+        okEl.innerHTML = 'Your enquiry has been formatted for WhatsApp. If WhatsApp did not open automatically, <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">click here to open WhatsApp</a>.';
         okEl.hidden = false;
       }
     });
+
+    if (emailBtn) {
+      emailBtn.addEventListener("click", function () {
+        const data = readAndValidate();
+        if (!data) return;
+        const to = cfg.email || "hello@charisdigitalsolutions.com";
+        const subject = encodeURIComponent("Consultation Enquiry — " + data.service + (data.biz ? " (" + data.biz + ")" : ""));
+        const body = encodeURIComponent(data.msg);
+        window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
+        if (okEl) {
+          okEl.textContent = "Opening your email app with your enquiry pre-filled to " + to + ".";
+          okEl.hidden = false;
+        }
+      });
+    }
   }
 })();

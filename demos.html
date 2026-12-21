@@ -24,14 +24,14 @@
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" hidden><div class="container mobile-nav-inner"><a href="index.html">Home</a><a href="booking-systems.html">Booking Systems</a><a href="workflow-automation.html">Automation</a><a href="ai-solutions.html">AI Solutions</a><a href="demos.html" aria-current="page">Demos</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
+    <nav class="mobile-nav" id="mobile-nav" hidden><div class="container mobile-nav-inner"><a href="index.html">Home</a><a href="booking-systems.html">Booking Systems</a><a href="workflow-automation.html">Automation</a><a href="ai-solutions.html">AI Solutions</a><a href="demos.html" aria-current="page">Demos</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="contact.html">Book a Free Consultation</a></div></nav>
   </header>
 
   <main id="main">
     <section class="band band-light">
       <div class="container section-head reveal">
         <h1>Interactive Demonstrations &amp; Sample Systems</h1>
-        <p class="lead">Every project below is a clearly labelled <strong>Interactive Demonstration</strong> built to show how Charis configures booking pages, workflows, and AI receptionists — not misrepresented as a paid client testimonial.</p>
+        <p class="lead">Every showcase below clearly states whether it is a <strong>Fictional Scenario / Interactive Prototype</strong> or a <strong>Live External Demonstration Page</strong> — built to show how Charis configures real systems without misrepresenting them as paid client case studies.</p>
       </div>
     </section>
 
@@ -39,59 +39,152 @@
       <div class="container">
         <div class="demos-grid">
           <article id="samtos" class="demo-card reveal">
-            <div class="demo-head"><h3>SamTos Hair Salon</h3><span class="demo-chip demo-chip-light">Interactive Demonstration</span></div>
-            <p><strong>Category:</strong> Hair Salon Booking · <strong>Scenario:</strong> Busy salon replacing WhatsApp appointment threads with categorised hair services, clear durations, pricing placeholders, and live slot picking.</p>
-            <p><strong>Tools:</strong> Setmore booking configuration, calendar sync, automated notifications.</p>
-            <a class="btn btn-outline" href="contact.html?package=SamTos%20Hair%20Salon%20Live%20Walkthrough">Request Live Walkthrough</a>
+            <div class="demo-head"><h3>SamTos Hair Salon</h3><span class="demo-chip demo-chip-light">Fictional Scenario · Interactive Prototype</span></div>
+            <p><strong>Category:</strong> Hair Salon Booking · <strong>Scenario:</strong> Busy salon replacing WhatsApp appointment threads with categorised hair services, stylist selection, durations, and live slot picking.</p>
+            <p><strong>Tools:</strong> Setmore-style booking flow, calendar sync, automated notifications.</p>
+            <button type="button" class="btn btn-primary" data-open-modal="samtos-modal">Launch Salon Prototype</button>
           </article>
 
           <article id="glam" class="demo-card demo-card-dark reveal">
-            <div class="demo-head"><h3>Glam by Tolu</h3><span class="demo-chip">Interactive Demonstration</span></div>
-            <p><strong>Category:</strong> Makeup Artist Booking · <strong>Scenario:</strong> Bridal and occasion makeup artist allowing clients to browse packages and confirm mobile appointments directly.</p>
-            <p><strong>Tools:</strong> Mobile-friendly branded booking page, service descriptions, slot management.</p>
+            <div class="demo-head"><h3>Glam by Tolu</h3><span class="demo-chip">Interactive Demonstration · Live External Page</span></div>
+            <p><strong>Category:</strong> Makeup Artist Booking · <strong>Scenario:</strong> Bridal and occasion makeup artist allowing clients to browse packages and confirm mobile appointments directly on Setmore.</p>
+            <p><strong>Tools:</strong> Mobile-friendly branded Setmore page, service descriptions, slot management.</p>
             <a class="btn btn-primary" href="https://glambytolu.setmore.com/" target="_blank" rel="noopener noreferrer">Open Live Booking Demo</a>
           </article>
 
           <article id="photography" class="demo-card reveal">
-            <div class="demo-head"><h3>Photography Booking</h3><span class="demo-chip demo-chip-light">Interactive Demonstration</span></div>
-            <p><strong>Category:</strong> Photography Sessions · <strong>Scenario:</strong> Photographer separating discovery consultations from full studio/outdoor sessions with clear package options and turnaround buffers.</p>
-            <p><strong>Tools:</strong> Online scheduling, intake questions, confirmation emails.</p>
-            <a class="btn btn-outline" href="photography-booking.html">View Photography Setup Details</a>
+            <div class="demo-head"><h3>Photography Booking</h3><span class="demo-chip demo-chip-light">Fictional Scenario · Interactive Prototype</span></div>
+            <p><strong>Category:</strong> Photography Sessions · <strong>Scenario:</strong> Photographer separating discovery consultations from full studio or outdoor shoots with clear package options and turnaround buffers.</p>
+            <p><strong>Tools:</strong> Online scheduling, session intake, confirmation emails.</p>
+            <button type="button" class="btn btn-primary" data-open-modal="photo-modal">Launch Photography Prototype</button>
           </article>
 
           <article id="workflow" class="demo-card reveal">
-            <div class="demo-head"><h3>Enquiry-to-CRM Workflow</h3><span class="demo-chip demo-chip-light">Interactive Demonstration</span></div>
+            <div class="demo-head"><h3>Enquiry-to-CRM Workflow</h3><span class="demo-chip demo-chip-light">Fictional Scenario · Interactive Prototype</span></div>
             <p><strong>Category:</strong> Workflow Automation · <strong>Scenario:</strong> Automatically capturing web/social enquiries, updating Airtable records, notifying the owner, and scheduling follow-ups.</p>
             <p><strong>Tools:</strong> n8n, Make, Zapier, Airtable.</p>
-            <a class="btn btn-outline" href="workflow-automation.html">Inspect Workflow Flow</a>
+            <button type="button" class="btn btn-outline" data-open-modal="workflow-modal">Simulate Workflow Steps</button>
           </article>
 
           <article id="brightsmile" class="demo-card demo-card-dark reveal">
-            <div class="demo-head"><h3>BrightSmile Dental Clinic</h3><span class="demo-chip">Interactive Demonstration</span></div>
+            <div class="demo-head"><h3>BrightSmile Dental Clinic</h3><span class="demo-chip">Fictional Scenario · Recorded Voice Prototype</span></div>
             <p><strong>Category:</strong> AI Voice Receptionist · <strong>Scenario:</strong> Virtual receptionist (Joan) answering braces &amp; aligner pricing enquiries, verifying caller details, and booking a consultation.</p>
             <p><strong>Tools:</strong> AI voice agent, FAQ knowledge base, booking intake.</p>
-            <button type="button" class="btn btn-on-navy" data-open-voice-modal>Play Recorded Demo Call</button>
+            <button type="button" class="btn btn-on-navy" data-open-modal="voice-modal">Play Recorded Demo Call</button>
           </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Modal 1: SamTos Hair Salon Interactive Prototype -->
+  <div class="modal-backdrop" id="samtos-modal" role="dialog" aria-modal="true" aria-labelledby="samtos-title" hidden>
+    <div class="modal-dialog" data-proto-form>
+      <div class="modal-head">
+        <div><h3 id="samtos-title">SamTos Hair Salon — Booking Prototype</h3><p style="font-size:0.85rem;color:var(--text-muted);">Fictional Scenario · Interactive Prototype (Not a paid client account)</p></div>
+        <button type="button" class="modal-close" data-close-modal>Close</button>
+      </div>
+      <div class="proto-group" data-proto-group>
+        <span class="proto-label">1. Choose a hair service</span>
+        <div class="proto-options">
+          <button type="button" class="proto-btn is-active" data-val="Silk Press &amp; Trim (£55)">Silk Press &amp; Trim<span>60 min · &pound;55</span></button>
+          <button type="button" class="proto-btn" data-val="Medium Knotless Braids (£110)">Knotless Braids<span>3 hrs · &pound;110</span></button>
+          <button type="button" class="proto-btn" data-val="Wash, Treatment &amp; Blowdry (£42)">Wash &amp; Treatment<span>45 min · &pound;42</span></button>
+        </div>
+      </div>
+      <div class="proto-group" data-proto-group>
+        <span class="proto-label">2. Select a stylist</span>
+        <div class="proto-options">
+          <button type="button" class="proto-btn is-active" data-val="Stylist: Tobi">Tobi<span>Senior Stylist</span></button>
+          <button type="button" class="proto-btn" data-val="Stylist: Amara">Amara<span>Braids Specialist</span></button>
+        </div>
+      </div>
+      <div class="proto-group" data-proto-group>
+        <span class="proto-label">3. Pick an available slot</span>
+        <div class="proto-options">
+          <button type="button" class="proto-btn" data-val="Thu 10:00 AM">Thu 10:00 AM<span>Open</span></button>
+          <button type="button" class="proto-btn is-active" data-val="Thu 1:30 PM">Thu 1:30 PM<span>Open</span></button>
+          <button type="button" class="proto-btn" data-val="Fri 11:00 AM">Fri 11:00 AM<span>Open</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" data-proto-confirm>Preview Booking Confirmation</button>
+      <div class="proto-result" data-proto-result aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Photography Booking Interactive Prototype -->
+  <div class="modal-backdrop" id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
+    <div class="modal-dialog" data-proto-form>
+      <div class="modal-head">
+        <div><h3 id="photo-title">Photography Booking — Session Prototype</h3><p style="font-size:0.85rem;color:var(--text-muted);">Fictional Scenario · Interactive Prototype (Not a paid client account)</p></div>
+        <button type="button" class="modal-close" data-close-modal>Close</button>
+      </div>
+      <div class="proto-group" data-proto-group>
+        <span class="proto-label">1. Choose a session or consultation</span>
+        <div class="proto-options">
+          <button type="button" class="proto-btn is-active" data-val="15-Min Discovery Call (Free)">Discovery Call<span>15 min · Free</span></button>
+          <button type="button" class="proto-btn" data-val="Brand Portrait Shoot (£180)">Brand Portraits<span>90 min · &pound;180</span></button>
+          <button type="button" class="proto-btn" data-val="Family Studio Session (£220)">Family Studio<span>2 hrs · &pound;220</span></button>
+        </div>
+      </div>
+      <div class="proto-group" data-proto-group>
+        <span class="proto-label">2. Location preference</span>
+        <div class="proto-options">
+          <button type="button" class="proto-btn is-active" data-val="Studio">Studio<span>Central lighting setup</span></button>
+          <button type="button" class="proto-btn" data-val="Outdoor / On-Location">On-Location<span>Includes travel buffer</span></button>
+        </div>
+      </div>
+      <div class="proto-group" data-proto-group>
+        <span class="proto-label">3. Select a date &amp; time</span>
+        <div class="proto-options">
+          <button type="button" class="proto-btn is-active" data-val="Sat 10:30 AM">Sat 10:30 AM<span>Open</span></button>
+          <button type="button" class="proto-btn" data-val="Sat 2:30 PM">Sat 2:30 PM<span>Open</span></button>
+          <button type="button" class="proto-btn" data-val="Sun 12:00 PM">Sun 12:00 PM<span>Open</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" data-proto-confirm>Preview Session Confirmation</button>
+      <div class="proto-result" data-proto-result aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Workflow Automation Interactive Simulator -->
+  <div class="modal-backdrop" id="workflow-modal" role="dialog" aria-modal="true" aria-labelledby="wf-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div><h3 id="wf-title">Enquiry-to-CRM Workflow — Interactive Simulator</h3><p style="font-size:0.85rem;color:var(--text-muted);">Fictional Scenario · Interactive Prototype (n8n / Make / Airtable)</p></div>
+        <button type="button" class="modal-close" data-close-modal>Close</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);">Click <strong>Run Sample Enquiry</strong> below to see how an automated workflow processes a new customer enquiry in seconds without manual data entry.</p>
+      <ul class="wf-sim-list" id="wf-sim-list">
+        <li class="wf-sim-step"><span>1. Website or Instagram enquiry received</span><span class="wf-status">Pending</span></li>
+        <li class="wf-sim-step"><span>2. Customer name, service &amp; contact parsed</span><span class="wf-status">Pending</span></li>
+        <li class="wf-sim-step"><span>3. Airtable / CRM record created &amp; tagged</span><span class="wf-status">Pending</span></li>
+        <li class="wf-sim-step"><span>4. Instant WhatsApp / email alert sent to owner</span><span class="wf-status">Pending</span></li>
+        <li class="wf-sim-step"><span>5. Follow-up reminder scheduled for 24 hours</span><span class="wf-status">Pending</span></li>
+      </ul>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="wf-sim-run">Run Sample Enquiry</button>
+        <button type="button" class="btn btn-outline" id="wf-sim-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: BrightSmile Dental Voice Demo -->
   <div class="modal-backdrop" id="voice-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title" hidden>
     <div class="modal-dialog">
       <div class="modal-head">
-        <div><h3 id="vm-title">BrightSmile Dental Clinic — Voice Demo</h3><p style="font-size:0.85rem;color:var(--text-muted);">Interactive Demonstration (Recorded Call)</p></div>
-        <button type="button" class="modal-close" id="close-voice-modal">Close</button>
+        <div><h3 id="vm-title">BrightSmile Dental Clinic — Voice Demo</h3><p style="font-size:0.85rem;color:var(--text-muted);">Fictional Scenario · Recorded Voice Prototype</p></div>
+        <button type="button" class="modal-close" id="close-voice-modal" data-close-modal>Close</button>
       </div>
       <div class="audio-box"><audio id="demo-audio" controls preload="metadata" src="assets/brightsmile-demo.mp3"></audio></div>
       <div class="turn-box"><p class="turn-who">Joan — AI Receptionist</p><p>“Hello, thank you for calling BrightSmile Dental Clinic. This is Joan, the virtual receptionist. How can I help you today?”</p></div>
-      <div class="turn-box"><p class="turn-who">Call Highlights</p><p>Quotes metal braces (from ₦650,000) and clear aligners (from ₦1,200,000), verifies phone number and name spelling after caller corrections, and confirms Thursday 10th December at 10:30 AM.</p></div>
+      <div class="turn-box"><p class="turn-who">Call Highlights</p><p>Quotes metal braces (from ₦650,000) and clear aligners (from ₦1,200,000), explains 12–24 month treatment duration and ₦15,000 consultation fee, verifies phone number and name spelling after caller self-corrections, and confirms Thursday 10th December at 10:30 AM.</p></div>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="container footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
-      <p>&copy; 2026 Charis Digital Solutions · <a href="index.html">Home</a> · <a href="contact.html">Contact</a></p>
+      <p>&copy; 2026 Charis Digital Solutions · <a href="index.html">Home</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
       <p>Founded by <a href="https://oluwatosin-iyiola.pages.dev" data-founder-link target="_blank" rel="noopener noreferrer">Oluwatosin Iyiola</a>.</p>
     </div>
   </footer>

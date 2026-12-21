@@ -20,7 +20,7 @@
         <a href="index.html">Home</a><a href="booking-systems.html">Booking Systems</a><a href="workflow-automation.html">Automation</a><a href="ai-solutions.html">AI Solutions</a><a href="demos.html">Demos</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-primary btn-header" href="https://wa.me/447586275299" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a class="btn btn-primary btn-header" href="https://wa.me/447586275299" data-wa-link target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
       </div>
     </div>
@@ -32,16 +32,25 @@
       <div class="container two-col">
         <div class="reveal">
           <h1>Book a Free Consultation</h1>
-          <p class="lead">Tell us a little about your business and what you want to simplify. Submitting this form formats your enquiry straight into WhatsApp so we can reply quickly with a tailored walkthrough.</p>
+          <p class="lead">Tell us a little about your business and what you want to simplify. Submitting this form formats your enquiry straight into WhatsApp — or you can send it via your email app instead.</p>
+
+          <div class="panel" style="margin-top: var(--s6);">
+            <h3>What Happens After You Enquire</h3>
+            <ul class="next-steps-list">
+              <li><strong>1. Prompt review</strong>We read your business details and reply on WhatsApp or email with any quick clarifying questions.</li>
+              <li><strong>2. Tailored walkthrough</strong>We recommend the simplest booking or workflow setup for your services and share a clear written quote.</li>
+              <li><strong>3. No pressure</strong>You decide if and when you want to proceed. Third-party platform accounts stay in your name.</li>
+            </ul>
+          </div>
 
           <div class="panel" style="margin-top: var(--s6);">
             <h3>Direct Contact</h3>
             <ul class="check-list">
-              <li><strong>WhatsApp:</strong> <a href="https://wa.me/447586275299" target="_blank" rel="noopener noreferrer">+44 7586 275299</a></li>
-              <li><strong>Email (editable in config.js):</strong> hello@charisdigitalsolutions.com</li>
+              <li><strong>WhatsApp:</strong> <a href="https://wa.me/447586275299" data-wa-link target="_blank" rel="noopener noreferrer">+44 7586 275299</a></li>
+              <li><strong>Email (editable in config.js):</strong> <a href="mailto:hello@charisdigitalsolutions.com" data-charis-email>hello@charisdigitalsolutions.com</a></li>
               <li><strong>Service area:</strong> UK &amp; remote international support</li>
             </ul>
-            <a class="footer-qr-wrap" href="https://wa.me/447586275299" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp QR code">
+            <a class="footer-qr-wrap" href="https://wa.me/447586275299" data-wa-link target="_blank" rel="noopener noreferrer" aria-label="WhatsApp QR code">
               <img src="assets/whatsapp-qr.svg" alt="WhatsApp QR code" width="72" height="72">
             </a>
           </div>
@@ -72,22 +81,25 @@
             </select>
           </div>
           <div class="form-field">
-            <label for="f-service">Service of interest</label>
+            <label for="f-service">Service required</label>
             <select id="f-service" name="service">
-              <option value="Starter Booking Setup (£149)">Starter Booking Setup (£149)</option>
-              <option value="Pro Booking Setup (£249)">Pro Booking Setup (£249)</option>
-              <option value="Automation Solutions (From £399)">Automation Solutions (From £399)</option>
+              <option value="Starter Booking Setup (£149)" data-price-option="starter" data-base-label="Starter Booking Setup">Starter Booking Setup (£149)</option>
+              <option value="Pro Booking Setup (£249)" data-price-option="pro" data-base-label="Pro Booking Setup">Pro Booking Setup (£249)</option>
+              <option value="Automation Solutions (From £399)" data-price-option="automation" data-base-label="Automation Solutions">Automation Solutions (From £399)</option>
               <option value="AI Customer / Voice Solution">AI Customer / Voice Solution</option>
               <option value="Free Consultation (Not sure yet)">Free Consultation (Not sure yet)</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="f-notes">Brief description of your requirement</label>
+            <label for="f-notes">Brief description</label>
             <textarea id="f-notes" name="notes" rows="4" placeholder="Tell us how customers currently book or enquire, and what you want to improve."></textarea>
           </div>
-          <p class="form-err" id="form-error" hidden></p>
-          <p class="form-msg" id="form-success" hidden></p>
-          <button type="submit" class="btn btn-primary">Send Enquiry via WhatsApp</button>
+          <p class="form-err" id="form-error" role="alert" hidden></p>
+          <p class="form-msg" id="form-success" role="status" aria-live="polite" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Enquiry via WhatsApp</button>
+            <button type="button" class="btn btn-outline" id="contact-email-btn">Send via Email App</button>
+          </div>
         </form>
       </div>
     </section>
@@ -95,7 +107,7 @@
 
   <footer class="site-footer">
     <div class="container footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
-      <p>&copy; 2026 Charis Digital Solutions · <a href="index.html">Home</a></p>
+      <p>&copy; 2026 Charis Digital Solutions · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
       <p>Founded by <a href="https://oluwatosin-iyiola.pages.dev" data-founder-link target="_blank" rel="noopener noreferrer">Oluwatosin Iyiola</a>.</p>
     </div>
   </footer>
